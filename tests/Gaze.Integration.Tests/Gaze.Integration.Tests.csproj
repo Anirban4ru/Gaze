@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="FsCheck" />
+    <PackageReference Include="FsCheck.Xunit" />
+    <PackageReference Include="Moq" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Gaze.Core\Gaze.Core.csproj" />
+    <ProjectReference Include="..\..\src\Gaze.Ipc\Gaze.Ipc.csproj" />
+    <ProjectReference Include="..\..\src\Gaze.Vision.Abstractions\Gaze.Vision.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\Gaze.Vision\Gaze.Vision.csproj" />
+    <ProjectReference Include="..\..\src\Gaze.VisionHost\Gaze.VisionHost.csproj" />
+    <ProjectReference Include="..\..\src\Gaze.Overlay\Gaze.Overlay.csproj" />
+    <ProjectReference Include="..\..\src\Gaze.Platform\Gaze.Platform.csproj" />
+    <ProjectReference Include="..\..\src\Gaze.Agent\Gaze.Agent.csproj" />
+    <ProjectReference Include="..\Gaze.Testing\Gaze.Testing.csproj" />
+  </ItemGroup>
+</Project>
