@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Description>GAZE Vision Abstractions: ICameraSource, IFaceDetector, IFaceLandmarker, IHeadPoseEstimator, IEyeCueEstimator, IPersonDetector, IFaceTracker, IQualityAssessor, IFrameScheduler interfaces.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gaze.Core\Gaze.Core.csproj" />
+  </ItemGroup>
+
+</Project>
