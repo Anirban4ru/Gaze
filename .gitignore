@@ -1,0 +1,54 @@
+## .gitignore for GAZE
+
+# Build output
+bin/
+obj/
+out/
+publish/
+artifacts/
+dist/
+
+# .NET
+*.user
+*.suo
+.vs/
+.vscode/settings.json
+
+# NuGet
+*.nupkg
+packages/
+*.lock.json.bak
+
+# Installer output
+installer/Output/
+
+# Models (downloaded/verified by tools/fetch-models.ps1; never commit large binary blobs except manifest)
+models/*.onnx
+
+# Logs and diagnostics (local only)
+logs/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Test artifacts
+TestResults/
+coverage/
+*.trx
+
+# Performance reports (generated)
+tools/perf/*.csv
+
+# Screenshots (keep the generation/export tooling, exclude binary test captures)
+tools/screenshots/*.png
+tools/screenshots/*.bmp
+
+# Node / JetBrains
+node_modules/
+.idea/
+
+# Keep model manifest and tooling scripts
+!models/manifest.json
+!tools/

@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "models": [
+    {
+      "id": "yunet-2026may",
+      "role": "face_detector",
+      "fileName": "face_detection_yunet_2026may.onnx",
+      "sourceUrl": "https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2026may.onnx",
+      "license": "MIT",
+      "licenseUrl": "https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_detection_yunet/LICENSE",
+      "version": "2026may",
+      "sizeBytes": 229738,
+      "sha256": "EBAFCE4E3C118D6554634BE5C27AB333B4C047A9A8C3FAF1D7CF93101C22F0F0"
+    },
+    {
+      "id": "mediapipe-face-landmarker",
+      "role": "face_landmarker",
+      "fileName": "face_landmarks_detector.onnx",
+      "sourceTaskUrl": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task",
+      "sourceTaskSha256": "64184E229B263107BC2B804C6625DB1341FF2BB731874B0BCC2FE6544E0BC9FF",
+      "conversion": "tf2onnx --tflite face_landmarks_detector.tflite --opset 15",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE",
+      "version": "float16-latest",
+      "sizeBytes": 4920995,
+      "sha256": "75E1BE4F900C809594FCEF555F670E91D5F782FF5EE5D841FF54A77C74FCCA3C"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Gaze.Agent/Gaze.Agent.csproj" />
+    <Project Path="src/Gaze.App/Gaze.App.csproj" />
+    <Project Path="src/Gaze.Core/Gaze.Core.csproj" />
+    <Project Path="src/Gaze.Ipc/Gaze.Ipc.csproj" />
+    <Project Path="src/Gaze.Overlay/Gaze.Overlay.csproj" />
+    <Project Path="src/Gaze.Platform/Gaze.Platform.csproj" />
+    <Project Path="src/Gaze.Vision.Abstractions/Gaze.Vision.Abstractions.csproj" />
+    <Project Path="src/Gaze.Vision/Gaze.Vision.csproj" />
+    <Project Path="src/Gaze.VisionHost/Gaze.VisionHost.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Gaze.App.Tests/Gaze.App.Tests.csproj" />
+    <Project Path="tests/Gaze.Core.Tests/Gaze.Core.Tests.csproj" />
+    <Project Path="tests/Gaze.Integration.Tests/Gaze.Integration.Tests.csproj" />
+    <Project Path="tests/Gaze.Ipc.Tests/Gaze.Ipc.Tests.csproj" />
+    <Project Path="tests/Gaze.Overlay.Tests/Gaze.Overlay.Tests.csproj" />
+    <Project Path="tests/Gaze.Testing/Gaze.Testing.csproj" />
+    <Project Path="tests/Gaze.Vision.Tests/Gaze.Vision.Tests.csproj" />
+  </Folder>
+</Solution>

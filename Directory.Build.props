@@ -1,0 +1,46 @@
+<Project>
+  <!-- Central build configuration for all GAZE projects -->
+
+  <PropertyGroup>
+    <!-- Framework and platform (ADR-001: 22621 projection with 19041 OS floor) -->
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+
+    <!-- Version -->
+    <Version>0.1.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <Product>GAZE</Product>
+    <Company>GAZE</Company>
+    <Copyright>Copyright © 2026 GAZE</Copyright>
+
+    <!-- Analysis and reliability -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- Treat specific reliability warnings as errors (expand as codebase matures) -->
+    <WarningsAsErrors>CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625</WarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+
+    <!-- Build determinism & lock files (§4.2) -->
+    <Deterministic>true</Deterministic>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <ContinuousIntegrationBuild Condition="'$(CI)'=='true'">true</ContinuousIntegrationBuild>
+    <CsWin32PlatformTarget>x64</CsWin32PlatformTarget>
+
+    <!-- Namespace -->
+    <RootNamespace>Gaze</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Windows-specific: only for projects that target Windows APIs -->
+  <PropertyGroup Condition="'$(UseWindowsPlatform)'=='true'">
+    <UseWPF>false</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+</Project>
