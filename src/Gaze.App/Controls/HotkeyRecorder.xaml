@@ -1,0 +1,43 @@
+<UserControl x:Class="Gaze.App.Controls.HotkeyRecorder"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Button x:Name="CaptureButton"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    MinWidth="170"
+                    MinHeight="34"
+                    Padding="12,5"
+                    Click="OnStartCaptureClick"
+                    PreviewKeyDown="OnRecorderPreviewKeyDown"
+                    LostKeyboardFocus="OnRecorderLostFocus">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Width="15" Height="15"
+                          Stretch="Uniform"
+                          StrokeThickness="1.6"
+                          Margin="0,0,8,0"
+                          Data="{StaticResource IconKeyboard}"
+                          Stroke="{DynamicResource TextSecondaryBrush}"/>
+                    <TextBlock x:Name="ChordLabel"
+                               FontFamily="{StaticResource FontMono}"
+                               FontSize="{StaticResource SizeCaption}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="ResetButton"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Content="Reset"
+                    MinHeight="34"
+                    Margin="8,0,0,0"
+                    Padding="10,5"
+                    Click="OnResetClick"/>
+        </StackPanel>
+
+        <TextBlock x:Name="HintOrErrorText"
+                   Style="{StaticResource CaptionTextStyle}"
+                   Margin="0,4,0,0"
+                   Visibility="Collapsed"/>
+    </StackPanel>
+</UserControl>

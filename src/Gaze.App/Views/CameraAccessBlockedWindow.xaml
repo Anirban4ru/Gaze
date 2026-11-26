@@ -1,0 +1,75 @@
+<Window x:Class="Gaze.App.Views.CameraAccessBlockedWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctrl="clr-namespace:Gaze.App.Controls"
+        Title="GAZE — Camera Access Required"
+        Width="560" Height="420"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{StaticResource FontText}"
+        AutomationProperties.AutomationId="CameraAccessBlockedWindow">
+    <Grid Margin="36,28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock FontFamily="{StaticResource FontIcon}" FontSize="22" Text="&#xE714;"
+                           Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <TextBlock Text="Camera access is turned off" Style="{StaticResource HeadingLStyle}" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock Text="GAZE requires camera access to check when you look away or someone stands behind you. Images never leave your device."
+                       Style="{StaticResource BodyTextStyle}"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <!-- Clean Hairline Grouped Instructions (Zero boxed card clutter) -->
+        <Border Grid.Row="1" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,1" Padding="0,18">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Allow desktop apps to use your camera" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,12"/>
+
+                <TextBlock Text="1. Open Windows Camera privacy settings."
+                           Style="{StaticResource BodyTextStyle}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <TextBlock Text="2. Turn on Camera access for this device."
+                           Style="{StaticResource BodyTextStyle}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <TextBlock Text="3. Turn on &quot;Let desktop apps access your camera&quot;."
+                           Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16"/>
+
+                <Button x:Name="OpenSettingsBtn"
+                        AutomationProperties.AutomationId="OpenCamPrivacySettingsBtn"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        HorizontalAlignment="Left"
+                        Content="Open Camera Privacy Settings"
+                        Click="OnOpenSettingsClick"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Footer -->
+        <Grid Grid.Row="2" Margin="0,18,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel VerticalAlignment="Center">
+                <ctrl:StatusPill x:Name="PermissionPill" Tone="Error" Text="Camera access: Blocked" Margin="0,0,0,4"/>
+                <TextBlock Text="Setup continues automatically as soon as access is enabled."
+                           Style="{StaticResource CaptionTextStyle}"/>
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Content="Check again"
+                    Click="OnRecheckClick"
+                    VerticalAlignment="Center"/>
+        </Grid>
+    </Grid>
+</Window>

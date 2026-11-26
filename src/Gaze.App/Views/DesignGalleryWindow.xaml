@@ -1,0 +1,162 @@
+<Window x:Class="Gaze.App.Views.DesignGalleryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctrl="clr-namespace:Gaze.App.Controls"
+        Title="GAZE Design System Gallery"
+        Width="1040" Height="780"
+        MinWidth="820" MinHeight="600"
+        Background="{DynamicResource SurfaceBgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        WindowStartupLocation="CenterScreen">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="GalleryRoot" Margin="28,24" Background="{DynamicResource SurfaceBgBrush}">
+            <!-- Header + Theme Toggle -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="GAZE Design System" Style="{StaticResource DisplayTextStyle}"/>
+                    <TextBlock Text="Tokens, semantic states, custom controls, typography &amp; live overlay preview"
+                               Style="{StaticResource CaptionTextStyle}" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="ToggleThemeButton"
+                            AutomationProperties.AutomationId="ToggleThemeBtn"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Content="Switch to Light Theme"
+                            Click="OnToggleThemeClick"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Protection Orbs + Status Pills -->
+            <ctrl:GazeCard Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Protection Orbs &amp; Semantic Status Pills" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,14"/>
+                    <WrapPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <StackPanel Width="136" HorizontalAlignment="Center" Margin="0,0,12,8">
+                            <ctrl:ProtectionOrb OrbState="Ready" HorizontalAlignment="Center"/>
+                            <ctrl:StatusPill Tone="Ok" Text="Protected" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <StackPanel Width="136" HorizontalAlignment="Center" Margin="0,0,12,8">
+                            <ctrl:ProtectionOrb OrbState="LookingAway" HorizontalAlignment="Center"/>
+                            <ctrl:StatusPill Tone="Attention" Text="Looking away" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <StackPanel Width="136" HorizontalAlignment="Center" Margin="0,0,12,8">
+                            <ctrl:ProtectionOrb OrbState="Protected" HorizontalAlignment="Center"/>
+                            <ctrl:StatusPill Tone="Privacy" Text="Privacy active" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <StackPanel Width="136" HorizontalAlignment="Center" Margin="0,0,12,8">
+                            <ctrl:ProtectionOrb OrbState="Paused" HorizontalAlignment="Center"/>
+                            <ctrl:StatusPill Tone="Neutral" Text="Paused 15m" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <StackPanel Width="136" HorizontalAlignment="Center" Margin="0,0,12,8">
+                            <ctrl:ProtectionOrb OrbState="Disabled" HorizontalAlignment="Center"/>
+                            <ctrl:StatusPill Tone="Neutral" Text="Off" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <StackPanel Width="136" HorizontalAlignment="Center" Margin="0,0,0,8">
+                            <ctrl:ProtectionOrb OrbState="Error" HorizontalAlignment="Center"/>
+                            <ctrl:StatusPill Tone="Error" Text="Camera error" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </ctrl:GazeCard>
+
+            <!-- Live Overlay Preview + Settings Controls -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.1*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="1.2*"/>
+                </Grid.ColumnDefinitions>
+
+                <ctrl:GazeCard Grid.Column="0">
+                    <StackPanel>
+                        <TextBlock Text="Live Overlay Preview Card" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,10"/>
+                        <ctrl:PrivacyPreviewCard x:Name="PreviewCard" BlurIntensity="0.8" Darkening="0.35" ShowIndicator="True"/>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="105"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Blur intensity" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center"/>
+                            <Slider Grid.Column="1" x:Name="BlurSlider" Style="{StaticResource GazeSliderStyle}" Minimum="0.1" Maximum="1.0" Value="0.8" ValueChanged="OnPreviewSliderChanged"/>
+                        </Grid>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="105"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Darkening" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center"/>
+                            <Slider Grid.Column="1" x:Name="DarkSlider" Style="{StaticResource GazeSliderStyle}" Minimum="0.0" Maximum="0.85" Value="0.35" ValueChanged="OnPreviewSliderChanged"/>
+                        </Grid>
+                    </StackPanel>
+                </ctrl:GazeCard>
+
+                <ctrl:GazeCard Grid.Column="2">
+                    <StackPanel>
+                        <TextBlock Text="Setting Rows, Switches &amp; Hotkey Recorder" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,8"/>
+                        <ctrl:SettingRow Title="Look-away protection" Description="Blur the screen shortly after you look away.">
+                            <ctrl:GazeToggleSwitch x:Name="DemoToggle1" AutomationProperties.AutomationId="GalleryToggle1" IsChecked="True"/>
+                        </ctrl:SettingRow>
+                        <ctrl:SettingRow Title="Shoulder-surfer alert" Description="Immediately cover when someone looks at your screen." BadgeText="Active">
+                            <ctrl:GazeToggleSwitch IsChecked="True"/>
+                        </ctrl:SettingRow>
+                        <ctrl:SettingRow Title="Start minimized with Windows" Description="Runs quietly in the background without opening this window.">
+                            <ctrl:GazeToggleSwitch IsChecked="False"/>
+                        </ctrl:SettingRow>
+                        <ctrl:SettingRow Title="Quick privacy shortcut" Description="Toggle privacy overlay anytime.">
+                            <ctrl:HotkeyRecorder HotkeyText="Ctrl+Alt+G" DefaultHotkey="Ctrl+Alt+G"/>
+                        </ctrl:SettingRow>
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button Style="{StaticResource PrimaryButtonStyle}" Content="Primary Action" Margin="0,0,10,0"/>
+                            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Secondary Action"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ctrl:GazeCard>
+            </Grid>
+
+            <!-- Banners & Typography + Icons -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="1.0*"/>
+                </Grid.ColumnDefinitions>
+
+                <ctrl:GazeCard Grid.Column="0">
+                    <StackPanel>
+                        <TextBlock Text="Callout Banners" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,10"/>
+                        <ctrl:GazeBanner Tone="Info" Title="All processing happens locally" Message="No frames leave your device and nothing is saved to disk." ActionText="Learn more" Margin="0,0,0,8"/>
+                        <ctrl:GazeBanner Tone="Warning" Title="Hotkey already in use" Message="Ctrl+Alt+G is claimed by another app. Record a new shortcut." CanDismiss="True" Margin="0,0,0,8"/>
+                        <ctrl:GazeBanner Tone="Error" Title="Camera access denied" Message="Enable camera access in Windows Privacy Settings to resume protection."/>
+                    </StackPanel>
+                </ctrl:GazeCard>
+
+                <ctrl:GazeCard Grid.Column="2">
+                    <StackPanel>
+                        <TextBlock Text="Typography &amp; Monoline Icons" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Display 28 SemiBold" Style="{StaticResource DisplayTextStyle}"/>
+                        <TextBlock Text="Heading Large 20 SemiBold" Style="{StaticResource HeadingLStyle}" Margin="0,4,0,0"/>
+                        <TextBlock Text="Body 14 Normal — quiet, calm clarity" Style="{StaticResource BodyTextStyle}" Margin="0,4,0,0"/>
+                        <TextBlock Text="Caption 12 Secondary • Monospace Ctrl+Alt+Shift+G" Style="{StaticResource CaptionTextStyle}" Margin="0,4,0,10"/>
+
+                        <WrapPanel Orientation="Horizontal">
+                            <Path Width="20" Height="20" Margin="0,0,12,8" Stretch="Uniform" StrokeThickness="1.7" Stroke="{DynamicResource TextPrimaryBrush}" Data="{StaticResource IconBrandIris}"/>
+                            <Path Width="20" Height="20" Margin="0,0,12,8" Stretch="Uniform" StrokeThickness="1.7" Stroke="{DynamicResource TextPrimaryBrush}" Data="{StaticResource IconShield}"/>
+                            <Path Width="20" Height="20" Margin="0,0,12,8" Stretch="Uniform" StrokeThickness="1.7" Stroke="{DynamicResource TextPrimaryBrush}" Data="{StaticResource IconEye}"/>
+                            <Path Width="20" Height="20" Margin="0,0,12,8" Stretch="Uniform" StrokeThickness="1.7" Stroke="{DynamicResource TextPrimaryBrush}" Data="{StaticResource IconEyeOff}"/>
+                            <Path Width="20" Height="20" Margin="0,0,12,8" Stretch="Uniform" StrokeThickness="1.7" Stroke="{DynamicResource TextPrimaryBrush}" Data="{StaticResource IconCamera}"/>
+                            <Path Width="20" Height="20" Margin="0,0,12,8" Stretch="Uniform" StrokeThickness="1.7" Stroke="{DynamicResource TextPrimaryBrush}" Data="{StaticResource IconUsers}"/>
+                            <Path Width="20" Height="20" Margin="0,0,12,8" Stretch="Uniform" StrokeThickness="1.7" Stroke="{DynamicResource TextPrimaryBrush}" Data="{StaticResource IconLock}"/>
+                            <Path Width="20" Height="20" Margin="0,0,12,8" Stretch="Uniform" StrokeThickness="1.7" Stroke="{DynamicResource TextPrimaryBrush}" Data="{StaticResource IconSliders}"/>
+                            <Path Width="20" Height="20" Margin="0,0,12,8" Stretch="Uniform" StrokeThickness="1.7" Stroke="{DynamicResource TextPrimaryBrush}" Data="{StaticResource IconGauge}"/>
+                            <Path Width="20" Height="20" Margin="0,0,12,8" Stretch="Uniform" StrokeThickness="1.7" Stroke="{DynamicResource TextPrimaryBrush}" Data="{StaticResource IconKeyboard}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </ctrl:GazeCard>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
