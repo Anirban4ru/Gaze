@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Description>GAZE Vision: camera capture, CV pipeline, ONNX inference. Runs as a hidden child process supervised by GAZE.</Description>
+    <AssemblyName>GAZE.Vision</AssemblyName>
+    <RootNamespace>Gaze.VisionHost</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gaze.Core\Gaze.Core.csproj" />
+    <ProjectReference Include="..\Gaze.Ipc\Gaze.Ipc.csproj" />
+    <ProjectReference Include="..\Gaze.Platform\Gaze.Platform.csproj" />
+    <ProjectReference Include="..\Gaze.Vision.Abstractions\Gaze.Vision.Abstractions.csproj" />
+    <ProjectReference Include="..\Gaze.Vision\Gaze.Vision.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="NativeMethods.txt" />
+    <None Include="app.manifest" />
+  </ItemGroup>
+
+</Project>
