@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>false</IsTestProject>
+    <Description>GAZE Testing helpers: FakeCameraSource, ReplayObservationSource, test fixtures. NEVER referenced by shipped projects.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Gaze.Core\Gaze.Core.csproj" />
+    <ProjectReference Include="..\..\src\Gaze.Vision.Abstractions\Gaze.Vision.Abstractions.csproj" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="Moq" />
+  </ItemGroup>
+
+</Project>
