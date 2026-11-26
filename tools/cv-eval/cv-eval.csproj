@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Gaze.CvEval</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Gaze.Core\Gaze.Core.csproj" />
+    <ProjectReference Include="..\..\src\Gaze.Vision.Abstractions\Gaze.Vision.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\Gaze.Vision\Gaze.Vision.csproj" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+</Project>
