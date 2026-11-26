@@ -1,0 +1,323 @@
+<UserControl x:Class="Gaze.App.Views.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:Gaze.App.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header + Category Selector -->
+        <StackPanel Grid.Row="0" Margin="28,24,28,12">
+            <TextBlock Text="Settings" Style="{StaticResource DisplayTextStyle}" Margin="0,0,0,4"/>
+            <TextBlock Text="Changes apply immediately to background protection" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,14"/>
+
+            <WrapPanel Orientation="Horizontal">
+                <Button x:Name="BtnTabDetection" AutomationProperties.AutomationId="TabDetection" Style="{StaticResource SecondaryButtonStyle}" Content="Detection" Margin="0,0,8,6" Click="OnCategoryClick" Tag="Detection"/>
+                <Button x:Name="BtnTabOverlay" AutomationProperties.AutomationId="TabOverlay" Style="{StaticResource SecondaryButtonStyle}" Content="Overlay" Margin="0,0,8,6" Click="OnCategoryClick" Tag="Overlay"/>
+                <Button x:Name="BtnTabPerformance" AutomationProperties.AutomationId="TabPerformance" Style="{StaticResource SecondaryButtonStyle}" Content="Camera &amp; Performance" Margin="0,0,8,6" Click="OnCategoryClick" Tag="Performance"/>
+                <Button x:Name="BtnTabSystem" AutomationProperties.AutomationId="TabSystem" Style="{StaticResource SecondaryButtonStyle}" Content="System &amp; Hotkeys" Margin="0,0,8,6" Click="OnCategoryClick" Tag="System"/>
+                <Button x:Name="BtnTabFailSafe" AutomationProperties.AutomationId="TabFailSafe" Style="{StaticResource SecondaryButtonStyle}" Content="Fail-Safe" Margin="0,0,8,6" Click="OnCategoryClick" Tag="FailSafe"/>
+                <Button x:Name="BtnTabCalibration" AutomationProperties.AutomationId="TabCalibration" Style="{StaticResource SecondaryButtonStyle}" Content="Calibration" Margin="0,0,0,6" Click="OnCategoryClick" Tag="Calibration"/>
+            </WrapPanel>
+        </StackPanel>
+
+        <!-- Scrollable Category Body -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid x:Name="CategoryStage" Margin="28,4,28,28">
+                <Grid.RenderTransform>
+                    <TranslateTransform x:Name="CategorySlide" X="0" Y="0"/>
+                </Grid.RenderTransform>
+                <!-- 1. DETECTION -->
+                <StackPanel x:Name="PanelDetection" Visibility="Visible">
+                    <ctrl:GazeCard Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Sensitivity &amp; Triggers" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,10"/>
+                            <ctrl:SettingRow Title="Sensitivity preset" Description="Adjusts trigger delays and confirmation windows together.">
+                                <ComboBox x:Name="PresetCombo" AutomationProperties.AutomationId="SettingPresetCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnPresetChanged">
+                                    <ComboBoxItem Content="Balanced" Tag="Balanced"/>
+                                    <ComboBoxItem Content="Relaxed" Tag="Relaxed"/>
+                                    <ComboBoxItem Content="Strict" Tag="Strict"/>
+                                    <ComboBoxItem Content="Custom" Tag="Custom"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Look-away protection" Description="Blur your screen when your attention moves away.">
+                                <ctrl:GazeToggleSwitch x:Name="LookAwayToggle" AutomationProperties.AutomationId="SettingLookAwayToggle" Checked="OnAnySettingChanged" Unchecked="OnAnySettingChanged"/>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Head-turn detection" Description="Detect turning away even when staying seated.">
+                                <ctrl:GazeToggleSwitch x:Name="HeadTurnToggle" Checked="OnAnySettingChanged" Unchecked="OnAnySettingChanged"/>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Absence detection" Description="Protect automatically when you step away from the computer.">
+                                <ctrl:GazeToggleSwitch x:Name="AbsenceToggle" Checked="OnAnySettingChanged" Unchecked="OnAnySettingChanged"/>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Shoulder-surfer alert" Description="Immediately cover your screen if another face appears.">
+                                <ctrl:GazeToggleSwitch x:Name="SecondaryToggle" Checked="OnAnySettingChanged" Unchecked="OnAnySettingChanged"/>
+                            </ctrl:SettingRow>
+                        </StackPanel>
+                    </ctrl:GazeCard>
+
+                    <ctrl:GazeCard Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Fine Tuning" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,10"/>
+                            <ctrl:SettingRow Title="Eye gaze refinement" Description="Uses iris cues alongside head pose while keeping laptop battery low.">
+                                <ComboBox x:Name="GazeModeCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Off (Head pose only)" Tag="Off"/>
+                                    <ComboBoxItem Content="Assist" Tag="Assist"/>
+                                    <ComboBoxItem Content="Strict" Tag="Strict"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Shoulder-surfer distance range" Description="How far behind you GAZE watches for bystander faces.">
+                                <ComboBox x:Name="RangeCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Near" Tag="Near"/>
+                                    <ComboBoxItem Content="Medium" Tag="Medium"/>
+                                    <ComboBoxItem Content="Far" Tag="Far"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow x:Name="RowLookDelay" Title="Look-away trigger delay" Description="Grace period before covering when glancing away.">
+                                <StackPanel Orientation="Horizontal">
+                                    <Slider x:Name="LookDelaySlider" Style="{StaticResource GazeSliderStyle}" Minimum="400" Maximum="5000" TickFrequency="100" IsSnapToTickEnabled="True" ValueChanged="OnCustomDelaySliderChanged"/>
+                                    <TextBlock x:Name="LookDelayValue" Width="62" TextAlignment="Right" VerticalAlignment="Center" FontFamily="{StaticResource FontMono}" FontSize="{StaticResource SizeCaption}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Absence trigger delay" Description="Grace period after leaving your seat.">
+                                <StackPanel Orientation="Horizontal">
+                                    <Slider x:Name="AbsentDelaySlider" Style="{StaticResource GazeSliderStyle}" Minimum="800" Maximum="8000" TickFrequency="100" IsSnapToTickEnabled="True" ValueChanged="OnCustomDelaySliderChanged"/>
+                                    <TextBlock x:Name="AbsentDelayValue" Width="62" TextAlignment="Right" VerticalAlignment="Center" FontFamily="{StaticResource FontMono}" FontSize="{StaticResource SizeCaption}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                            </ctrl:SettingRow>
+                        </StackPanel>
+                    </ctrl:GazeCard>
+
+                    <ctrl:GazeCard>
+                        <StackPanel>
+                            <TextBlock Text="Ignore Zones (Static False-Positive Masks)" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,8"/>
+                            <ctrl:SettingRow Title="Configured ignore zones" Description="Exclude fixed background regions such as posters or mirrors.">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="IgnoreZoneCountText" VerticalAlignment="Center" Margin="0,0,12,0" Style="{StaticResource CaptionTextStyle}"/>
+                                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Add Poster Zone" MinHeight="32" Padding="10,4" Margin="0,0,8,0" Click="OnAddSampleIgnoreZoneClick"/>
+                                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Clear" MinHeight="32" Padding="10,4" Click="OnClearIgnoreZonesClick"/>
+                                </StackPanel>
+                            </ctrl:SettingRow>
+                        </StackPanel>
+                    </ctrl:GazeCard>
+                </StackPanel>
+
+                <!-- 2. OVERLAY -->
+                <StackPanel x:Name="PanelOverlay" Visibility="Collapsed">
+                    <ctrl:GazeCard Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Live Overlay Appearance" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,10"/>
+                            <ctrl:PrivacyPreviewCard x:Name="OverlayPreview" Margin="0,0,0,14"/>
+                            <ctrl:SettingRow Title="Blur intensity" Description="Minimum still prevents text reading; higher diffuses color shapes further.">
+                                <StackPanel Orientation="Horizontal">
+                                    <Slider x:Name="BlurSlider" AutomationProperties.AutomationId="SettingBlurSlider" Style="{StaticResource GazeSliderStyle}" Minimum="0.1" Maximum="1.0" SmallChange="0.05" LargeChange="0.1" ValueChanged="OnOverlaySliderChanged"/>
+                                    <TextBlock x:Name="BlurValueText" Width="50" TextAlignment="Right" VerticalAlignment="Center" FontFamily="{StaticResource FontMono}" FontSize="{StaticResource SizeCaption}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Background darkening" Description="Additional dark tint over the frosted desktop.">
+                                <StackPanel Orientation="Horizontal">
+                                    <Slider x:Name="DarkeningSlider" Style="{StaticResource GazeSliderStyle}" Minimum="0.0" Maximum="0.85" SmallChange="0.05" ValueChanged="OnOverlaySliderChanged"/>
+                                    <TextBlock x:Name="DarkeningValueText" Width="50" TextAlignment="Right" VerticalAlignment="Center" FontFamily="{StaticResource FontMono}" FontSize="{StaticResource SizeCaption}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Show minimal lock indicator" Description="Display GAZE iris mark and calm message on the primary screen.">
+                                <ctrl:GazeToggleSwitch x:Name="IndicatorToggle" Checked="OnAnySettingChanged" Unchecked="OnAnySettingChanged"/>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Message detail style" Description="Discreet hides why the screen covered.">
+                                <ComboBox x:Name="MessageStyleCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Descriptive" Tag="Descriptive"/>
+                                    <ComboBoxItem Content="Discreet (minimal)" Tag="Discreet"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                        </StackPanel>
+                    </ctrl:GazeCard>
+
+                    <ctrl:GazeCard>
+                        <StackPanel>
+                            <TextBlock Text="Motion &amp; Multi-Monitor" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,10"/>
+                            <ctrl:SettingRow Title="Activation fade-in" Description="Protective Cover always appears immediately underneath before any fade.">
+                                <ctrl:GazeToggleSwitch x:Name="ActAnimToggle" Checked="OnAnySettingChanged" Unchecked="OnAnySettingChanged"/>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Smooth reveal transition" Description="Fades overlay smoothly away after you return.">
+                                <ctrl:GazeToggleSwitch x:Name="RevealAnimToggle" Checked="OnAnySettingChanged" Unchecked="OnAnySettingChanged"/>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Reduce motion" Description="Matches Windows settings or keeps transitions subtle.">
+                                <ComboBox x:Name="ReduceMotionCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Follow Windows" Tag="System"/>
+                                    <ComboBoxItem Content="Always" Tag="Always"/>
+                                    <ComboBoxItem Content="Never" Tag="Never"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Multi-monitor coverage" Description="Cover every display or only the primary screen.">
+                                <ComboBox x:Name="MultiMonCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="All displays (Recommended)" Tag="AllDisplays"/>
+                                    <ComboBoxItem Content="Primary display only" Tag="PrimaryOnly"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Capture mode" Description="Automatic selects Windows Graphics Capture then steps down if needed.">
+                                <ComboBox x:Name="CaptureTierCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Automatic" Tag="Auto"/>
+                                    <ComboBoxItem Content="WGC Blur" Tag="Wgc"/>
+                                    <ComboBoxItem Content="Desktop Duplication" Tag="Dda"/>
+                                    <ComboBoxItem Content="Frosted Glass" Tag="DwmAcrylic"/>
+                                    <ComboBoxItem Content="Solid Slate" Tag="Opaque"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                        </StackPanel>
+                    </ctrl:GazeCard>
+                </StackPanel>
+
+                <!-- 3. CAMERA & PERFORMANCE -->
+                <StackPanel x:Name="PanelPerformance" Visibility="Collapsed">
+                    <ctrl:GazeCard Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Camera &amp; Compute Budget" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,10"/>
+                            <ctrl:SettingRow Title="Camera resolution" Description="Higher resolution improves far shoulder-surfer range.">
+                                <ComboBox x:Name="CamResCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Automatic (720p)" Tag="Auto"/>
+                                    <ComboBoxItem Content="Low (360p/480p)" Tag="Low"/>
+                                    <ComboBoxItem Content="Medium (720p)" Tag="Medium"/>
+                                    <ComboBoxItem Content="High (1080p)" Tag="High"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Detection frequency" Description="Adaptive mode lowers check rate when posture is steady.">
+                                <ComboBox x:Name="DetFreqCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Automatic (Adaptive)" Tag="Auto"/>
+                                    <ComboBoxItem Content="Power saver" Tag="Low"/>
+                                    <ComboBoxItem Content="Balanced" Tag="Medium"/>
+                                    <ComboBoxItem Content="Responsive" Tag="High"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Battery saver behavior" Description="Reduces detection cadence and static-frame work on battery.">
+                                <ComboBox x:Name="BatteryCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Automatic" Tag="Auto"/>
+                                    <ComboBoxItem Content="Off" Tag="Off"/>
+                                    <ComboBoxItem Content="Always" Tag="Always"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Inference device" Description="CPU is coolest and lowest overhead on modern laptops; GPU falls back cleanly if unavailable.">
+                                <ComboBox x:Name="DeviceCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="CPU (Recommended)" Tag="Cpu"/>
+                                    <ComboBoxItem Content="DirectML GPU" Tag="Gpu"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Adaptive steady-state throttling" Description="Drops idle checks to 3-4 FPS when seated calmly.">
+                                <ctrl:GazeToggleSwitch x:Name="AdaptiveToggle" Checked="OnAnySettingChanged" Unchecked="OnAnySettingChanged"/>
+                            </ctrl:SettingRow>
+                        </StackPanel>
+                    </ctrl:GazeCard>
+
+                    <ctrl:GazeCard>
+                        <StackPanel>
+                            <TextBlock Text="Live Vision Telemetry" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="TelemetrySummary" Text="Vision mode: Released • Rate: 0.0 FPS" FontFamily="{StaticResource FontMono}" FontSize="{StaticResource SizeCaption}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </ctrl:GazeCard>
+                </StackPanel>
+
+                <!-- 4. SYSTEM & HOTKEYS -->
+                <StackPanel x:Name="PanelSystem" Visibility="Collapsed">
+                    <ctrl:GazeCard Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Windows &amp; Appearance" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,10"/>
+                            <ctrl:SettingRow Title="App theme" Description="Switches Dark and Light appearance immediately.">
+                                <ComboBox x:Name="ThemeCombo" AutomationProperties.AutomationId="SettingThemeCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnThemeComboChanged">
+                                    <ComboBoxItem Content="Follow Windows" Tag="System"/>
+                                    <ComboBoxItem Content="Dark" Tag="Dark"/>
+                                    <ComboBoxItem Content="Light" Tag="Light"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Start GAZE with Windows" Description="Launches quiet tray protection when you sign in.">
+                                <ctrl:GazeToggleSwitch x:Name="StartWinToggle" Checked="OnAnySettingChanged" Unchecked="OnAnySettingChanged"/>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Window close button behavior" Description="Closing this window always exits the UI to 0 MB RAM; Choose whether the tray service stays active.">
+                                <ComboBox x:Name="CloseBehaviorCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Keep protection in tray" Tag="MinimizeToTray"/>
+                                    <ComboBoxItem Content="Exit background protection too" Tag="Exit"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Protect immediately on unlock/resume" Description="Shows Cover synchronously when waking or unlocking before camera verification completes.">
+                                <ctrl:GazeToggleSwitch x:Name="ProtectResumeToggle" Checked="OnAnySettingChanged" Unchecked="OnAnySettingChanged"/>
+                            </ctrl:SettingRow>
+                        </StackPanel>
+                    </ctrl:GazeCard>
+
+                    <ctrl:GazeCard>
+                        <StackPanel>
+                            <TextBlock Text="Global Shortcuts" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,10"/>
+                            <ctrl:SettingRow Title="Manual Privacy shortcut" Description="Toggles manual screen blur from anywhere.">
+                                <ctrl:HotkeyRecorder x:Name="PrivacyHotkeyRec" DefaultHotkey="Ctrl+Alt+G" HotkeyChanged="OnHotkeyChanged"/>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Emergency Reveal shortcut" Description="Always clears overlay immediately and pauses monitoring.">
+                                <ctrl:HotkeyRecorder x:Name="EmergencyHotkeyRec" DefaultHotkey="Ctrl+Alt+Shift+G" HotkeyChanged="OnHotkeyChanged"/>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="Emergency reveal pause duration" Description="Minutes monitoring pauses after Emergency Reveal.">
+                                <StackPanel Orientation="Horizontal">
+                                    <Slider x:Name="EmPauseSlider" Style="{StaticResource GazeSliderStyle}" Minimum="1" Maximum="30" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="OnEmPauseChanged"/>
+                                    <TextBlock x:Name="EmPauseValue" Width="56" TextAlignment="Right" VerticalAlignment="Center" FontFamily="{StaticResource FontMono}" FontSize="{StaticResource SizeCaption}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                            </ctrl:SettingRow>
+                        </StackPanel>
+                    </ctrl:GazeCard>
+                </StackPanel>
+
+                <!-- 5. FAIL-SAFE -->
+                <StackPanel x:Name="PanelFailSafe" Visibility="Collapsed">
+                    <ctrl:GazeBanner Tone="Info" Margin="0,0,0,14"
+                                     Title="Fail-Safe Protection Guarantee (INV-1)"
+                                     Message="GAZE never silently leaves your screen exposed while monitoring is active. Choose how unrecoverable camera or overlay errors behave."/>
+                    <ctrl:GazeCard>
+                        <StackPanel>
+                            <ctrl:SettingRow Title="When camera becomes unavailable" Description="Action after grace period when camera is unplugged, denied, or claimed by another app.">
+                                <ComboBox x:Name="CamUnavailCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Cover screen (Fail-safe)" Tag="Protect"/>
+                                    <ComboBoxItem Content="Pause monitoring after grace" Tag="PauseAfterMinutes"/>
+                                    <ComboBoxItem Content="Notify only" Tag="Ignore"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="If overlay window cannot cover screen" Description="Last-resort desktop safety if Windows blocks overlay display.">
+                                <ComboBox x:Name="OnOvlFailCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Lock Windows session" Tag="LockWorkstation"/>
+                                    <ComboBoxItem Content="Notify only" Tag="NotifyOnly"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                            <ctrl:SettingRow Title="If agent crashes while protected" Description="Handled inside AppDomain fatal exception hook.">
+                                <ComboBox x:Name="OnFatalCombo" Style="{StaticResource GazeComboBoxStyle}" SelectionChanged="OnAnyComboChanged">
+                                    <ComboBoxItem Content="Lock Windows session" Tag="LockWorkstation"/>
+                                    <ComboBoxItem Content="Notify only" Tag="NotifyOnly"/>
+                                </ComboBox>
+                            </ctrl:SettingRow>
+                        </StackPanel>
+                    </ctrl:GazeCard>
+                </StackPanel>
+
+                <!-- 6. CALIBRATION -->
+                <StackPanel x:Name="PanelCalibration" Visibility="Collapsed">
+                    <ctrl:GazeCard>
+                        <StackPanel>
+                            <TextBlock Text="Posture &amp; Viewing Envelope Calibration" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="CalibSummaryText"
+                                       Style="{StaticResource BodyTextStyle}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       Margin="0,0,0,16"/>
+                            <WrapPanel Orientation="Horizontal">
+                                <Button x:Name="RunCalibWizardBtn"
+                                        AutomationProperties.AutomationId="SettingsRunCalibBtn"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Content="Run Setup &amp; Calibration Wizard"
+                                        Click="OnRunCalibrationWizardClick"
+                                        Margin="0,0,10,6"/>
+                                <Button x:Name="ResetCalibBtn"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Content="Clear Saved Calibration"
+                                        Click="OnClearCalibrationClick"
+                                        Margin="0,0,0,6"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </ctrl:GazeCard>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,81 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Windows 11 Neutral Mica Light Surfaces (ADR-023) -->
+    <Color x:Key="SurfaceBgColor">#F3F3F3</Color>
+    <Color x:Key="SurfaceSubtleColor">#EEEEEE</Color>
+    <Color x:Key="SurfaceCardColor">#FBFBFB</Color>
+    <Color x:Key="SurfaceCardHoverColor">#F5F5F5</Color>
+    <Color x:Key="SurfaceElevatedColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceControlColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceControlHoverColor">#F6F6F6</Color>
+
+    <SolidColorBrush x:Key="SurfaceBgBrush" Color="{StaticResource SurfaceBgColor}"/>
+    <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="{StaticResource SurfaceSubtleColor}"/>
+    <SolidColorBrush x:Key="SurfaceCardBrush" Color="{StaticResource SurfaceCardColor}"/>
+    <SolidColorBrush x:Key="SurfaceCardHoverBrush" Color="{StaticResource SurfaceCardHoverColor}"/>
+    <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="{StaticResource SurfaceElevatedColor}"/>
+    <SolidColorBrush x:Key="SurfaceControlBrush" Color="{StaticResource SurfaceControlColor}"/>
+    <SolidColorBrush x:Key="SurfaceControlHoverBrush" Color="{StaticResource SurfaceControlHoverColor}"/>
+
+    <!-- 1px Neutral Hairline Borders -->
+    <Color x:Key="BorderSubtleColor">#E5E5E5</Color>
+    <Color x:Key="BorderDefaultColor">#767676</Color>
+    <Color x:Key="BorderStrongColor">#595959</Color>
+
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}"/>
+    <SolidColorBrush x:Key="BorderDefaultBrush" Color="{StaticResource BorderDefaultColor}"/>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}"/>
+
+    <!-- Neutral Text Hierarchy (all >= 4.5:1 against SurfaceBg/Card) -->
+    <Color x:Key="TextPrimaryColor">#1A1A1A</Color>
+    <Color x:Key="TextSecondaryColor">#5C5C5C</Color>
+    <Color x:Key="TextTertiaryColor">#6E6E6E</Color>
+    <Color x:Key="TextOnAccentColor">#FFFFFF</Color>
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}"/>
+    <SolidColorBrush x:Key="TextOnAccentBrush" Color="{StaticResource TextOnAccentColor}"/>
+
+    <!-- Baseline System Accent (overridden dynamically at runtime from Windows UISettings) -->
+    <Color x:Key="AccentFillColor">#0067C0</Color>
+    <Color x:Key="AccentFillHoverColor">#1975C5</Color>
+    <Color x:Key="AccentFillPressedColor">#005299</Color>
+    <Color x:Key="AccentTextColor">#005FB8</Color>
+    <Color x:Key="FocusRingColor">#1A1A1A</Color>
+
+    <SolidColorBrush x:Key="AccentFillBrush" Color="{StaticResource AccentFillColor}"/>
+    <SolidColorBrush x:Key="AccentFillHoverBrush" Color="{StaticResource AccentFillHoverColor}"/>
+    <SolidColorBrush x:Key="AccentFillPressedBrush" Color="{StaticResource AccentFillPressedColor}"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="{StaticResource AccentTextColor}"/>
+    <SolidColorBrush x:Key="FocusRingBrush" Color="{StaticResource FocusRingColor}"/>
+
+    <!-- Restrained Windows 11 Semantic State Tokens -->
+    <Color x:Key="StateOkColor">#0F7B0F</Color>
+    <Color x:Key="StateOkBgColor">#DFF6DD</Color>
+    <Color x:Key="StateAttentionColor">#9D5D00</Color>
+    <Color x:Key="StateAttentionBgColor">#FFF4CE</Color>
+    <Color x:Key="StatePrivacyColor">#5C5C5C</Color>
+    <Color x:Key="StatePrivacyBgColor">#F2F2F2</Color>
+    <Color x:Key="StateErrorColor">#C42B1C</Color>
+    <Color x:Key="StateErrorBgColor">#FDE7E9</Color>
+    <Color x:Key="StateNeutralColor">#5C5C5C</Color>
+    <Color x:Key="StateNeutralBgColor">#EDEDED</Color>
+
+    <SolidColorBrush x:Key="StateOkBrush" Color="{StaticResource StateOkColor}"/>
+    <SolidColorBrush x:Key="StateOkBgBrush" Color="{StaticResource StateOkBgColor}"/>
+    <SolidColorBrush x:Key="StateAttentionBrush" Color="{StaticResource StateAttentionColor}"/>
+    <SolidColorBrush x:Key="StateAttentionBgBrush" Color="{StaticResource StateAttentionBgColor}"/>
+    <SolidColorBrush x:Key="StatePrivacyBrush" Color="{StaticResource StatePrivacyColor}"/>
+    <SolidColorBrush x:Key="StatePrivacyBgBrush" Color="{StaticResource StatePrivacyBgColor}"/>
+    <SolidColorBrush x:Key="StateErrorBrush" Color="{StaticResource StateErrorColor}"/>
+    <SolidColorBrush x:Key="StateErrorBgBrush" Color="{StaticResource StateErrorBgColor}"/>
+    <SolidColorBrush x:Key="StateNeutralBrush" Color="{StaticResource StateNeutralColor}"/>
+    <SolidColorBrush x:Key="StateNeutralBgBrush" Color="{StaticResource StateNeutralBgColor}"/>
+
+    <!-- Toggle Switch Neutral Off Track -->
+    <Color x:Key="ToggleTrackOffColor">#E0E0E0</Color>
+    <Color x:Key="ToggleThumbOffColor">#5C5C5C</Color>
+    <SolidColorBrush x:Key="ToggleTrackOffBrush" Color="{StaticResource ToggleTrackOffColor}"/>
+    <SolidColorBrush x:Key="ToggleThumbOffBrush" Color="{StaticResource ToggleThumbOffColor}"/>
+</ResourceDictionary>

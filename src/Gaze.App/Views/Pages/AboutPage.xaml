@@ -1,0 +1,47 @@
+<UserControl x:Class="Gaze.App.Views.Pages.AboutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:Gaze.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24" MaxWidth="680" HorizontalAlignment="Left">
+            <TextBlock Text="About &amp; Known Limitations" Style="{StaticResource DisplayTextStyle}" Margin="0,0,0,4"/>
+            <TextBlock Text="GAZE v1.0.0 — Intelligent Adaptive Privacy for Windows" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,20"/>
+
+            <ctrl:GazeCard Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Bundled on-device models" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,8"/>
+                    <TextBlock Text="• Face detection: YuNet (MIT License)&#x0a;• Facial landmarks: MediaPipe FaceLandmarker 478-pt (Apache-2.0 License)"
+                               Style="{StaticResource BodyTextStyle}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                </StackPanel>
+            </ctrl:GazeCard>
+
+            <ctrl:GazeCard>
+                <StackPanel>
+                    <TextBlock Text="What GAZE can and cannot protect against" Style="{StaticResource HeadingMStyle}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Windows lock screen and UAC prompts" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold"/>
+                    <TextBlock Text="Windows isolates the Secure Desktop from standard applications. GAZE releases the camera when locked and re-covers before verifying on unlock."
+                               Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,12"/>
+
+                    <Border Style="{StaticResource HairlineDividerStyle}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Screen sharing and external cameras" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold"/>
+                    <TextBlock Text="The overlay hides from Windows screen capture so calls still work, which means remote viewers or phone cameras are not blocked."
+                               Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,12"/>
+
+                    <Border Style="{StaticResource HairlineDividerStyle}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Elevated administrator windows" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold"/>
+                    <TextBlock Text="As a non-elevated app, Windows prevents forcing standard overlays above elevated administrator topmost windows."
+                               Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,12"/>
+
+                    <Border Style="{StaticResource HairlineDividerStyle}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Webcam field of view and indicator LED" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold"/>
+                    <TextBlock Text="Faces outside the camera lens or in darkness cannot be tracked. Windows illuminates your camera indicator light whenever monitoring or preview is active."
+                               Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                </StackPanel>
+            </ctrl:GazeCard>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
