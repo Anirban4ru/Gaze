@@ -10,9 +10,8 @@ import {
   Download,
   ExternalLink
 } from 'lucide-react';
-import { CHECKSUM_URL, INSTALLER_URL, REPO_URL, VERSION } from '@/lib/constants';
-
-const HASH_COMMAND = `(Get-FileHash .\\Gaze-${VERSION}.exe -Algorithm SHA256).Hash.ToLowerInvariant() -eq (Get-Content .\\Gaze-${VERSION}.exe.sha256).Split(' ')[0].Trim()`;
+import { REPO_URL } from '@/lib/constants';
+import type { ReleaseInfo } from '@/lib/release';
 
 interface FaqItem {
   id: string;
@@ -63,14 +62,16 @@ const FAQ_GROUPS: { group: string; items: FaqItem[] }[] = [
   }
 ];
 
-export function DownloadFaq() {
+export function DownloadFaq({ release }: { release: ReleaseInfo }) {
   const [hashOpen, setHashOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [openId, setOpenId] = useState<string | null>('privacy-network');
 
+  const hashCommand = `(Get-FileHash .\\${release.installerName} -Algorithm SHA256).Hash.ToLowerInvariant() -eq (Get-Content .\\${release.installerName}.sha256).Split(' ')[0].Trim()`;
+
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(HASH_COMMAND);
+      await navigator.clipboard.writeText(hashCommand);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -92,17 +93,17 @@ export function DownloadFaq() {
                 Download GAZE for Windows
               </h2>
               <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#CBCBCB] sm:text-base">
-                Free per-user installer ({`v${VERSION}`}). No admin elevation required, self-contained local inference, and clean uninstall.
+                Free per-user installer ({`v${release.version}`} &middot; {release.sizeMb}). No admin elevation required, self-contained local inference, and clean uninstall.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
               <a
-                href={INSTALLER_URL}
+                href={release.installerUrl}
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#FFFFE3] px-5 py-2.5 text-sm font-bold text-[#161719] transition hover:bg-[#CBCBCB]"
               >
                 <Download className="h-4 w-4" />
-                Download Gaze-{VERSION}.exe
+                Download {release.installerName}
               </a>
               <a
                 href={REPO_URL}
@@ -142,10 +143,10 @@ export function DownloadFaq() {
                 >
                   <div className="mt-4 space-y-3 text-xs leading-relaxed text-[#CBCBCB]">
                     <p>
-                      Existing <code className="text-[#FFFFE3]">v{VERSION}</code> downloads are{' '}
+                      Existing <code className="text-[#FFFFE3]">v{release.version}</code> downloads are{' '}
                       <strong className="text-[#FFFFE3]">unsigned</strong> (free open-source signing via SignPath Foundation awaits broader community adoption). Verify the{' '}
                       <a
-                        href={CHECKSUM_URL}
+                        href={release.checksumUrl}
                         className="text-[#90A4B8] underline hover:text-[#FFFFE3]"
                       >
                         companion <code>.sha256</code> file
@@ -155,7 +156,7 @@ export function DownloadFaq() {
 
                     <div className="flex items-center justify-between gap-3 rounded-lg border border-[#35373B] bg-[#161719] p-3">
                       <code className="overflow-x-auto whitespace-nowrap font-mono text-[11px] text-[#90A4B8]">
-                        {HASH_COMMAND}
+                        {hashCommand}
                       </code>
                       <button
                         type="button"

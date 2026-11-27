@@ -4,9 +4,13 @@ import { StepsShowcase } from '@/components/StepsShowcase';
 import { AppShowcase } from '@/components/AppShowcase';
 import { PrivacyBento } from '@/components/PrivacyBento';
 import { DownloadFaq } from '@/components/DownloadFaq';
-import { INSTALLER_URL, VERSION } from '@/lib/constants';
+import { getLatestRelease } from '@/lib/release';
 
-export default function HomePage() {
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const release = await getLatestRelease();
+
   return (
     <div>
       {/* Viewport 1: Hero & Interactive Stage */}
@@ -29,7 +33,7 @@ export default function HomePage() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
-                href={INSTALLER_URL}
+                href={release.installerUrl}
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#FFFFE3] px-5 py-2.5 text-sm font-bold text-[#161719] transition hover:bg-[#CBCBCB]"
               >
                 <ArrowDown className="h-4 w-4" />
@@ -47,7 +51,7 @@ export default function HomePage() {
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#A6AAB0]">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#90A4B8]" />
-                v{VERSION} &middot; 100% offline
+                v{release.version} &middot; 100% offline
               </span>
               <span>Zero saved frames</span>
               <span>macOS not available today</span>
@@ -129,7 +133,7 @@ export default function HomePage() {
       {/* Viewport 5: Download CTA + Organized Two-Column FAQ */}
       <div className="border-t border-[#35373B] py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <DownloadFaq />
+          <DownloadFaq release={release} />
         </div>
       </div>
     </div>

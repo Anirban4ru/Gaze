@@ -5,13 +5,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Eye, EyeOff, Lock, ShieldCheck, Users } from 'lucide-react';
 
 type SimMode = 'clear' | 'away' | 'nearby';
-type BlurPreset = 'Subtle' | 'Balanced' | 'Deep';
-
-const BLUR_PX: Record<BlurPreset, number> = {
-  Subtle: 10,
-  Balanced: 20,
-  Deep: 30
-};
 
 const MODE_META: Record<
   SimMode,
@@ -42,13 +35,12 @@ const MODE_META: Record<
 
 export function HeroPlayground() {
   const [mode, setMode] = useState<SimMode>('clear');
-  const [blurPreset, setBlurPreset] = useState<BlurPreset>('Balanced');
   const meta = MODE_META[mode];
 
   return (
     <div className="w-full min-w-0">
-      {/* Mode switcher & blur selector */}
-      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5">
+      {/* Interactive mode switcher */}
+      <div className="mb-3.5 flex flex-wrap items-center justify-start">
         <div
           className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#35373B] bg-[#212326] p-1 sm:rounded-full"
           role="group"
@@ -80,29 +72,6 @@ export function HeroPlayground() {
               </button>
             );
           })}
-        </div>
-
-        <div
-          className="inline-flex items-center gap-1 rounded-full border border-[#35373B] bg-[#212326] px-2 py-1 text-[11px]"
-          role="group"
-          aria-label="Blur strength preset"
-        >
-          <span className="px-1.5 font-medium text-[#A6AAB0]">Blur:</span>
-          {(['Subtle', 'Balanced', 'Deep'] as BlurPreset[]).map((preset) => (
-            <button
-              key={preset}
-              type="button"
-              onClick={() => setBlurPreset(preset)}
-              aria-pressed={blurPreset === preset}
-              className={`rounded-full px-2 py-0.5 font-semibold transition ${
-                blurPreset === preset
-                  ? 'bg-[#FFFFE3] text-[#161719]'
-                  : 'text-[#CBCBCB] hover:text-[#FFFFE3]'
-              }`}
-            >
-              {preset}
-            </button>
-          ))}
         </div>
       </div>
 
@@ -136,7 +105,7 @@ export function HeroPlayground() {
         <div className="relative min-h-[265px] p-4 sm:min-h-[305px] sm:p-5">
           <motion.div
             animate={{
-              filter: meta.covered ? `blur(${BLUR_PX[blurPreset]}px)` : 'blur(0px)',
+              filter: meta.covered ? 'blur(20px)' : 'blur(0px)',
               scale: meta.covered ? 0.985 : 1
             }}
             transition={{ duration: 0.22, ease: 'easeOut' }}

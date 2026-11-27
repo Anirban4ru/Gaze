@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, Menu, X } from 'lucide-react';
-import { REPO_URL, VERSION } from '@/lib/constants';
+import { REPO_URL } from '@/lib/constants';
 
 const navLinks = [
   { href: '/#how-it-works', label: 'How it works' },
@@ -40,9 +40,6 @@ export function Header() {
             className="rounded-lg border border-[#4A4A4A]"
           />
           <span className="text-base font-bold tracking-tight text-[#FFFFE3]">GAZE</span>
-          <span className="hidden rounded-md border border-[#4A4A4A] bg-[#212326] px-2 py-0.5 font-mono text-[11px] font-medium text-[#CBCBCB] sm:inline-block">
-            v{VERSION}
-          </span>
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">

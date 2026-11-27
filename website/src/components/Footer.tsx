@@ -39,7 +39,7 @@ export function Footer() {
               </li>
               <li>
                 <a href="/#download" className="transition hover:text-[#FFFFE3]">
-                  Download v{VERSION}
+                  Download Latest
                 </a>
               </li>
               <li>
