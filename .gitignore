@@ -47,6 +47,10 @@ tools/screenshots/*.bmp
 
 # Node / Website / JetBrains
 node_modules/
+website/.next/
+website/out/
+website/.vercel/
+website/next-env.d.ts
 website/dist/
 website/.astro/
 website/test-results/

@@ -1,6 +1,6 @@
 # GAZE Product Website
 
-Static website for **GAZE** built with **Astro**, **TypeScript**, and vanilla CSS — with zero runtime trackers, zero external fonts, and zero Node dependencies in the `.NET` solution (`GAZE.slnx`).
+Official web showcase for **GAZE**, built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, and **Framer Motion** — with self-hosted fonts, zero third-party analytics, and zero dependencies on the `.NET` solution (`GAZE.slnx`).
 
 ## Prerequisites
 
@@ -14,14 +14,16 @@ Run inside `website/`:
 npm install
 npm run dev
 npm run build
-npm run preview
+npm run start
 ```
 
-## Deploying Live (Vercel / Cloudflare Pages / GitHub Pages)
+## Deploying Live (Vercel)
 
-The site outputs purely static files to `website/dist/` and automatically picks up Vercel (`VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`), Cloudflare Pages (`CF_PAGES_URL`), or an explicit `SITE_URL` for canonical links and `/sitemap.xml`:
+1. Import this GitHub repository on [Vercel](https://vercel.com/).
+2. Set **Root Directory** to `website`.
+3. Keep the auto-detected **Next.js** preset (`npm run build`).
+4. Deploy.
 
-- **Vercel (recommended):** Import the GitHub repository in Vercel, set **Root Directory** to `website`, keep **Framework Preset** as `Astro` (`npm run build`, output `dist`), and deploy.
-- **Cloudflare Pages:** Connect the GitHub repository, set **Root directory** to `website`, build command `npm run build`, output directory `dist`.
+Canonical metadata and `/sitemap.xml` automatically resolve from `SITE_URL` or Vercel's `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` environment variables.
 
-See [DESIGN.md](DESIGN.md) for palette tokens, typography, and layout conventions.
+See [DESIGN.md](DESIGN.md) for theme palette, glassmorphism hierarchy, and typography guidelines.
