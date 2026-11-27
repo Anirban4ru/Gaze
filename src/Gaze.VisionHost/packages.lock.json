@@ -382,22 +382,6 @@
           "Microsoft.ML.OnnxRuntime.Managed": "1.32.0"
         }
       }
-    },
-    "net10.0-windows10.0.22621/win-x64": {
-      "System.Diagnostics.EventLog": {
-        "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "d1ynyO/BvCyi8SI1m6/xASazxrZm20V/mTDJay4qmL947RsA5MEiMk1JWvafw6JX005VVBAHvjWQP1dRRBvYKw=="
-      },
-      "Microsoft.ML.OnnxRuntime": {
-        "type": "CentralTransitive",
-        "requested": "[1.32.0, )",
-        "resolved": "1.32.0",
-        "contentHash": "3O3isLjl6ChjMvzZMt3in+uUymFxQK5+vd1UuSShmbUjHezHXgcze6KF5NquC/uPuL/++0CpI7qUBRrf+g1ezg==",
-        "dependencies": {
-          "Microsoft.ML.OnnxRuntime.Managed": "1.32.0"
-        }
-      }
     }
   }
 }

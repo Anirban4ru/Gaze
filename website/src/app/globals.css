@@ -7,35 +7,34 @@
 
 :root {
   color-scheme: dark;
-  --sienna-coral: #E35336;
-  --sienna-cream: #F5F5DC;
-  --sienna-sand: #F4A460;
-  --sienna-earth: #A0522D;
+  --ink-charcoal: #4A4A4A;
+  --ink-ash: #CBCBCB;
+  --ink-paper: #FFFFE3;
+  --ink-slate: #6D8196;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #121110;
-  color: #F5F5DC;
+  background-color: #161719;
+  color: #FFFFE3;
 }
 
 body {
-  background-color: #121110;
-  color: #F5F5DC;
+  background-color: #161719;
+  color: #FFFFE3;
   font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 .matte-card {
-  background-color: #191715;
-  border: 1px solid rgba(245, 245, 220, 0.09);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  transition: border-color 160ms ease;
+  background-color: #212326;
+  border: 1px solid #35373B;
+  transition: border-color 150ms ease;
 }
 
 .matte-card:hover {
-  border-color: rgba(245, 245, 220, 0.16);
+  border-color: #4A4A4A;
 }
 
 .keycap {
@@ -46,9 +45,9 @@ body {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
-  color: #F5F5DC;
-  background-color: #24211d;
-  border: 1px solid rgba(245, 245, 220, 0.16);
+  color: #FFFFE3;
+  background-color: #2A2C30;
+  border: 1px solid #4A4A4A;
   border-bottom-width: 2px;
   border-radius: 6px;
 }

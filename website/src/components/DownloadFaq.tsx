@@ -85,13 +85,13 @@ export function DownloadFaq() {
         <div className="matte-card rounded-2xl p-8 sm:p-10 lg:p-12">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
             <div>
-              <span className="inline-flex items-center rounded-md border border-[#A0522D]/50 bg-[#A0522D]/20 px-2.5 py-1 font-mono text-xs font-semibold text-[#F4A460]">
+              <span className="inline-flex items-center rounded-md border border-[#4A4A4A] bg-[#161719] px-2.5 py-1 font-mono text-xs font-semibold text-[#90A4B8]">
                 Windows 11 &amp; 10 (22H2+, x64)
               </span>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#F5F5DC] sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#FFFFE3] sm:text-4xl">
                 Download GAZE for Windows
               </h2>
-              <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#B8AFA2] sm:text-base">
+              <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#CBCBCB] sm:text-base">
                 Free per-user installer ({`v${VERSION}`}). No admin elevation required, self-contained local inference, and clean uninstall.
               </p>
             </div>
@@ -99,7 +99,7 @@ export function DownloadFaq() {
             <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
               <a
                 href={INSTALLER_URL}
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#E35336] px-5 py-2.5 text-sm font-bold text-[#121110] transition hover:bg-[#d44a2e]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#FFFFE3] px-5 py-2.5 text-sm font-bold text-[#161719] transition hover:bg-[#CBCBCB]"
               >
                 <Download className="h-4 w-4" />
                 Download Gaze-{VERSION}.exe
@@ -108,23 +108,23 @@ export function DownloadFaq() {
                 href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#F5F5DC]/15 bg-[#211E1B] px-5 py-2.5 text-sm font-semibold text-[#F5F5DC] transition hover:border-[#F5F5DC]/30 hover:bg-[#2A2622]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#4A4A4A] bg-[#161719] px-5 py-2.5 text-sm font-semibold text-[#FFFFE3] transition hover:border-[#6D8196]"
               >
                 View on GitHub
-                <ExternalLink className="h-4 w-4 text-[#F4A460]" />
+                <ExternalLink className="h-4 w-4 text-[#90A4B8]" />
               </a>
             </div>
           </div>
 
-          <div className="mt-8 border-t border-[#F5F5DC]/[0.08] pt-5">
+          <div className="mt-8 border-t border-[#35373B] pt-5">
             <button
               type="button"
               onClick={() => setHashOpen((v) => !v)}
               aria-expanded={hashOpen}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#C9C2B6] transition hover:text-[#F5F5DC]"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#CBCBCB] transition hover:text-[#FFFFE3]"
             >
               <ChevronDown
-                className={`h-4 w-4 text-[#F4A460] transition-transform duration-200 ${
+                className={`h-4 w-4 text-[#90A4B8] transition-transform duration-200 ${
                   hashOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -140,36 +140,36 @@ export function DownloadFaq() {
                   transition={{ duration: 0.18 }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-4 space-y-3 text-xs leading-relaxed text-[#B8AFA2]">
+                  <div className="mt-4 space-y-3 text-xs leading-relaxed text-[#CBCBCB]">
                     <p>
-                      Existing <code className="text-[#F5F5DC]">v{VERSION}</code> downloads are{' '}
-                      <strong className="text-[#F5F5DC]">unsigned</strong> (free open-source signing via SignPath Foundation awaits broader community adoption). Verify the{' '}
+                      Existing <code className="text-[#FFFFE3]">v{VERSION}</code> downloads are{' '}
+                      <strong className="text-[#FFFFE3]">unsigned</strong> (free open-source signing via SignPath Foundation awaits broader community adoption). Verify the{' '}
                       <a
                         href={CHECKSUM_URL}
-                        className="text-[#F4A460] underline hover:text-[#E35336]"
+                        className="text-[#90A4B8] underline hover:text-[#FFFFE3]"
                       >
                         companion <code>.sha256</code> file
                       </a>{' '}
-                      before selecting <strong className="text-[#F5F5DC]">More info &rarr; Run anyway</strong> in SmartScreen.
+                      before selecting <strong className="text-[#FFFFE3]">More info &rarr; Run anyway</strong> in SmartScreen.
                     </p>
 
-                    <div className="flex items-center justify-between gap-3 rounded-lg border border-[#F5F5DC]/10 bg-[#121110] p-3">
-                      <code className="overflow-x-auto whitespace-nowrap font-mono text-[11px] text-[#F4A460]">
+                    <div className="flex items-center justify-between gap-3 rounded-lg border border-[#35373B] bg-[#161719] p-3">
+                      <code className="overflow-x-auto whitespace-nowrap font-mono text-[11px] text-[#90A4B8]">
                         {HASH_COMMAND}
                       </code>
                       <button
                         type="button"
                         onClick={handleCopy}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#F5F5DC]/12 bg-[#1D1A17] px-2.5 py-1 text-[11px] font-medium text-[#F5F5DC] transition hover:bg-[#282420]"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#4A4A4A] bg-[#212326] px-2.5 py-1 text-[11px] font-medium text-[#FFFFE3] transition hover:border-[#6D8196]"
                       >
                         {copied ? (
                           <>
-                            <Check className="h-3.5 w-3.5 text-[#F4A460]" />
+                            <Check className="h-3.5 w-3.5 text-[#90A4B8]" />
                             Copied
                           </>
                         ) : (
                           <>
-                            <Copy className="h-3.5 w-3.5 text-[#F4A460]" />
+                            <Copy className="h-3.5 w-3.5 text-[#90A4B8]" />
                             Copy
                           </>
                         )}
@@ -189,18 +189,18 @@ export function DownloadFaq() {
           {/* Sticky left index & documentation card */}
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-24">
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#F4A460]">
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#90A4B8]">
                 FAQ
               </span>
-              <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F5F5DC]">
+              <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#FFFFE3]">
                 Questions &amp; answers
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#B8AFA2]">
+              <p className="mt-3 text-sm leading-relaxed text-[#CBCBCB]">
                 Everything you need to know about privacy guarantees, Windows compatibility, and daily usage.
               </p>
 
               <div className="matte-card mt-6 rounded-xl p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#9C9488]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#90A4B8]">
                   Helpful References
                 </p>
                 <ul className="mt-3 space-y-2.5 text-sm">
@@ -209,7 +209,7 @@ export function DownloadFaq() {
                       href={`${REPO_URL}/blob/main/docs/USER_GUIDE.md`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[#D6CFC2] transition hover:text-[#F4A460]"
+                      className="inline-flex items-center gap-1.5 text-[#CBCBCB] transition hover:text-[#FFFFE3]"
                     >
                       User Guide &amp; Shortcuts
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -220,7 +220,7 @@ export function DownloadFaq() {
                       href={`${REPO_URL}/blob/main/docs/governance/PRIVACY.md`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[#D6CFC2] transition hover:text-[#F4A460]"
+                      className="inline-flex items-center gap-1.5 text-[#CBCBCB] transition hover:text-[#FFFFE3]"
                     >
                       Privacy Architecture
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -231,7 +231,7 @@ export function DownloadFaq() {
                       href={`${REPO_URL}/blob/main/docs/governance/LIMITATIONS.md`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[#D6CFC2] transition hover:text-[#F4A460]"
+                      className="inline-flex items-center gap-1.5 text-[#CBCBCB] transition hover:text-[#FFFFE3]"
                     >
                       Known Limitations
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -242,7 +242,7 @@ export function DownloadFaq() {
                       href={`${REPO_URL}/issues`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[#D6CFC2] transition hover:text-[#F4A460]"
+                      className="inline-flex items-center gap-1.5 text-[#CBCBCB] transition hover:text-[#FFFFE3]"
                     >
                       Report an Issue on GitHub
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -257,10 +257,10 @@ export function DownloadFaq() {
           <div className="space-y-8 lg:col-span-8">
             {FAQ_GROUPS.map((section) => (
               <div key={section.group}>
-                <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#9C9488]">
+                <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#90A4B8]">
                   {section.group}
                 </h3>
-                <div className="divide-y divide-[#F5F5DC]/[0.08] overflow-hidden rounded-xl border border-[#F5F5DC]/10 bg-[#191715]">
+                <div className="divide-y divide-[#35373B] overflow-hidden rounded-xl border border-[#35373B] bg-[#212326]">
                   {section.items.map((item) => {
                     const open = openId === item.id;
                     return (
@@ -269,12 +269,12 @@ export function DownloadFaq() {
                           type="button"
                           aria-expanded={open}
                           onClick={() => setOpenId(open ? null : item.id)}
-                          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#F5F5DC] transition hover:bg-[#1E1C19] sm:text-base"
+                          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#FFFFE3] transition hover:bg-[#272A2E] sm:text-base"
                         >
                           <span>{item.q}</span>
                           <ChevronDown
-                            className={`h-4 w-4 shrink-0 text-[#9C9488] transition-transform duration-200 ${
-                              open ? 'rotate-180 text-[#E35336]' : ''
+                            className={`h-4 w-4 shrink-0 text-[#A6AAB0] transition-transform duration-200 ${
+                              open ? 'rotate-180 text-[#FFFFE3]' : ''
                             }`}
                           />
                         </button>
@@ -287,7 +287,7 @@ export function DownloadFaq() {
                               transition={{ duration: 0.18 }}
                               className="overflow-hidden"
                             >
-                              <p className="px-5 pb-4 text-sm leading-relaxed text-[#B8AFA2]">
+                              <p className="px-5 pb-4 text-sm leading-relaxed text-[#CBCBCB]">
                                 {item.a}
                               </p>
                             </motion.div>
