@@ -1,7 +1,7 @@
 # GAZE Website Design System
 
-**Visual Direction:** Obsidian hardware dark mode (`#06080c` canvas, `#0c1018` glass surfaces, `1px` `rgba(255,255,255,0.08)` borders) paired with subtle sapphire spotlight depth (`#3b82f6`), connected privacy emerald (`#34d399`), and interactive Framer Motion transitions.
+**Visual Direction:** Burnt Sienna warm charcoal dark theme (`#0b0908` canvas, `#140f0d` glass surfaces) built around the four-swatch Burnt Sienna palette (`#E35336` coral terracotta, `#F5F5DC` cream ivory ink, `#F4A460` sandy amber highlight, `#A0522D` sienna earth borders) with Framer Motion choreography.
 
 - **Typography:** Self-hosted `Plus Jakarta Sans` for crisp geometric display & body copy and `JetBrains Mono` for shortcuts, hashes, and hardware readouts.
-- **UX Clarity:** Plain-English interactive hero playground, 3 animated SVG setup/protection cards, Bento privacy grid with live state visuals, real Windows 11 Dark/Light captures, and collapsible checksum & FAQ disclosures.
-- **Accessibility:** Keyboard focus rings, `aria-pressed` / `aria-expanded` interactive controls, and `prefers-reduced-motion` support throughout.
+- **UX Clarity:** Interactive hero playground with custom animated SVGs, 3 animated setup/protection cards, Bento privacy grid, real Windows 11 Dark/Light captures, and collapsible checksum & FAQ disclosures.
+- **Accessibility:** WCAG AA contrast checked (`#0b0908` dark ink on `#E35336` / `#F4A460` buttons; `#F5F5DC` cream on dark surfaces & `#A0522D`), keyboard focus states, and `prefers-reduced-motion` support throughout.

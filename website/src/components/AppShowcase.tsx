@@ -18,11 +18,11 @@ export function AppShowcase() {
         className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
       >
         <div className="lg:col-span-5">
-          <span className="font-mono text-xs font-bold tracking-widest text-blue-400">01</span>
-          <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <span className="font-mono text-xs font-bold tracking-widest text-[#F4A460]">01</span>
+          <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#F5F5DC] sm:text-3xl">
             Smooth frosted glass over every monitor
           </h3>
-          <p className="mt-3 leading-relaxed text-slate-400">
+          <p className="mt-3 leading-relaxed text-[#c7baa8]">
             Covers sensitive windows, code, or financial sheets across all connected displays in milliseconds while keeping your screen shares untouched in Zoom or Teams.
           </p>
         </div>
@@ -46,16 +46,16 @@ export function AppShowcase() {
         className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
       >
         <div className="lg:order-2 lg:col-span-5">
-          <span className="font-mono text-xs font-bold tracking-widest text-blue-400">02</span>
-          <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <span className="font-mono text-xs font-bold tracking-widest text-[#F4A460]">02</span>
+          <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#F5F5DC] sm:text-3xl">
             Built native for Windows 11
           </h3>
-          <p className="mt-3 leading-relaxed text-slate-400">
+          <p className="mt-3 leading-relaxed text-[#c7baa8]">
             Adapts to your Light or Dark Windows theme, shows active protection rules at a glance with no distracting webcam feed on Home, and closes cleanly down to tray monitoring.
           </p>
 
           <div
-            className="mt-5 inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#0d121d] p-1"
+            className="mt-5 inline-flex items-center gap-1 rounded-full border border-[#A0522D]/45 bg-[#16110e] p-1"
             role="group"
             aria-label="Preview Dark or Light Windows theme"
           >
@@ -66,8 +66,8 @@ export function AppShowcase() {
               onClick={() => setTheme('dark')}
               className={`theme-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 theme === 'dark'
-                  ? 'is-active bg-white/15 text-white shadow'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'is-active bg-[#A0522D]/45 text-[#F5F5DC] shadow'
+                  : 'text-[#b4a796] hover:text-[#F5F5DC]'
               }`}
             >
               <Moon className="h-3.5 w-3.5" />
@@ -80,8 +80,8 @@ export function AppShowcase() {
               onClick={() => setTheme('light')}
               className={`theme-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 theme === 'light'
-                  ? 'is-active bg-white text-slate-950 shadow'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'is-active bg-[#F5F5DC] text-[#0b0908] shadow'
+                  : 'text-[#b4a796] hover:text-[#F5F5DC]'
               }`}
             >
               <Sun className="h-3.5 w-3.5" />
@@ -118,11 +118,11 @@ export function AppShowcase() {
         className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
       >
         <div className="lg:col-span-5">
-          <span className="font-mono text-xs font-bold tracking-widest text-blue-400">03</span>
-          <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <span className="font-mono text-xs font-bold tracking-widest text-[#F4A460]">03</span>
+          <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#F5F5DC] sm:text-3xl">
             Tuned to your desk and keyboard
           </h3>
-          <p className="mt-3 leading-relaxed text-slate-400">
+          <p className="mt-3 leading-relaxed text-[#c7baa8]">
             A guided 6-pose calibration maps where your displays sit and accounts for glancing down at your keyboard, preventing annoying false triggers while working.
           </p>
         </div>
@@ -146,21 +146,21 @@ export function AppShowcase() {
         className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
       >
         <div className="lg:order-2 lg:col-span-5">
-          <span className="font-mono text-xs font-bold tracking-widest text-blue-400">04</span>
-          <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <span className="font-mono text-xs font-bold tracking-widest text-[#F4A460]">04</span>
+          <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#F5F5DC] sm:text-3xl">
             Adjust blur or escape in one shortcut
           </h3>
-          <p className="mt-3 leading-relaxed text-slate-400">
+          <p className="mt-3 leading-relaxed text-[#c7baa8]">
             Fine-tune blur strength, dark tint, presets, or multi-monitor behavior anytime. Lock manually or clear protection immediately whenever needed:
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-300">
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-[#F5F5DC]">
             <div className="flex items-center gap-1.5">
               <span className="keycap">Ctrl</span>
               <span>+</span>
               <span className="keycap">Alt</span>
               <span>+</span>
               <span className="keycap">G</span>
-              <span className="ml-1 text-slate-400">Cover</span>
+              <span className="ml-1 text-[#b4a796]">Cover</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="keycap">Ctrl</span>
@@ -170,7 +170,7 @@ export function AppShowcase() {
               <span className="keycap">Shift</span>
               <span>+</span>
               <span className="keycap">G</span>
-              <span className="ml-1 text-slate-400">Reveal</span>
+              <span className="ml-1 text-[#b4a796]">Reveal</span>
             </div>
           </div>
         </div>

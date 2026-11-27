@@ -37,10 +37,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="dark">
-      <body className="flex min-h-screen flex-col bg-[#06080c] text-slate-100 antialiased selection:bg-blue-500/30 selection:text-white">
+      <body className="flex min-h-screen flex-col bg-[#0b0908] text-[#F5F5DC] antialiased selection:bg-[#E35336]/35 selection:text-[#F5F5DC]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#E35336] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0b0908]"
         >
           Skip to content
         </a>
