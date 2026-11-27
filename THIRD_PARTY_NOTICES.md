@@ -46,4 +46,4 @@ This file lists third-party software and models shipped or used in building/test
 
 ---
 
-*Full dependency rationale and alternatives rejected are documented in `docs/DEPENDENCIES.md`.*
+*Full dependency rationale and alternatives rejected are documented in `docs/architecture/DEPENDENCIES.md`.*

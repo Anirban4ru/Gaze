@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const repoUrl = 'https://github.com/Anirban4ru/Gaze';
+---
+
+<BaseLayout
+  title="Privacy Notice — GAZE Website"
+  description="Clear separation between the offline GAZE Windows desktop app and static website hosting logs."
+  pathname="/privacy/"
+>
+  <section class="section">
+    <div class="container" style="max-width: 46rem;">
+      <h1>Website Privacy Notice</h1>
+      <p class="lead">
+        This static website runs no tracking code. Here is how it differs cleanly from the offline Windows application.
+      </p>
+
+      <div class="step-box" style="margin-top: 2rem; background: #fff; border: 1px solid #e0e3e8; border-radius: 12px; padding: 1.5rem;">
+        <h2>1. On this website</h2>
+        <p>Zero analytics, tracking cookies, behavioral scripts, ad pixels, email forms, or remote web fonts.</p>
+      </div>
+
+      <div class="step-box" style="margin-top: 1.25rem; background: #fff; border: 1px solid #e0e3e8; border-radius: 12px; padding: 1.5rem;">
+        <h2>2. Static hosting server logs</h2>
+        <p>Whichever static host serves these files may record standard HTTP request logs (IP address, time, requested path, user agent) under that host&rsquo;s privacy terms.</p>
+      </div>
+
+      <div class="step-box" style="margin-top: 1.25rem; background: #fff; border: 1px solid #e0e3e8; border-radius: 12px; padding: 1.5rem;">
+        <h2>3. The GAZE Windows app</h2>
+        <p style="margin-bottom: 0;">
+          Runs offline on your PC with zero outbound network sockets and zero saved camera frames. Read <a href={`${repoUrl}/blob/main/docs/governance/PRIVACY.md`} target="_blank" rel="noopener noreferrer">PRIVACY.md on GitHub</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,335 @@
+---
+// Simple, human-readable interactive preview showing GAZE protecting a laptop screen.
+---
+
+<div class="stage-wrap">
+  <div class="stage-bar" role="group" aria-label="Try GAZE screen states">
+    <span class="stage-try">Try it:</span>
+    <button type="button" class="stage-btn is-active" data-mode="clear" aria-pressed="true">
+      Looking at screen
+    </button>
+    <button type="button" class="stage-btn" data-mode="away" aria-pressed="false">
+      Look away
+    </button>
+    <button type="button" class="stage-btn" data-mode="nearby" aria-pressed="false">
+      Someone behind you
+    </button>
+  </div>
+
+  <div class="screen-frame" id="hero-screen" data-covered="false">
+    <!-- Clean everyday Windows desktop workspace -->
+    <div class="mock-desktop" aria-hidden="true">
+      <div class="mock-topbar">
+        <span class="mock-file">Quarterly Notes &mdash; Personal</span>
+        <span id="sim-status-pill" class="mock-status is-clear">Protected &middot; Screen clear</span>
+      </div>
+
+      <div class="mock-content">
+        <div class="mock-panel">
+          <div class="mock-row">
+            <span class="mock-label">Monthly Expenses</span>
+            <strong class="mock-amount">$3,420.00</strong>
+          </div>
+          <div class="mock-row">
+            <span class="mock-label">Client Proposal</span>
+            <span class="mock-tag">Confidential Draft</span>
+          </div>
+          <div class="mock-lines">
+            <span>Hi team &mdash; finalized timeline and budget review for Friday.</span>
+            <span>Remember not to share account details outside our workspace.</span>
+          </div>
+        </div>
+
+        <div class="mock-tray">
+          <svg width="16" height="10" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+            <path d="M2 11C6.5 4.2 12 1.5 18 1.5C24 1.5 29.5 4.2 34 11C29.5 17.8 24 20.5 18 20.5C12 20.5 6.5 17.8 2 11Z" stroke="#A6AFBE" stroke-width="2.2" />
+            <circle cx="18" cy="11" r="4" fill="#6CCB5F" />
+          </svg>
+          <span id="sim-tray-text">GAZE active &middot; Offline on your PC</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frosted privacy shield overlay -->
+    <div class="mock-frost" aria-hidden="true">
+      <div class="frost-center">
+        <svg width="36" height="22" viewBox="0 0 36 22" fill="none" class="frost-eye" aria-hidden="true">
+          <path d="M2 11C6.5 4.2 12 1.5 18 1.5C24 1.5 29.5 4.2 34 11C29.5 17.8 24 20.5 18 20.5C12 20.5 6.5 17.8 2 11Z" stroke="#F4F6FA" stroke-width="2" />
+          <circle cx="18" cy="11" r="4.5" stroke="#B8C0CC" stroke-width="1.8" />
+          <circle cx="18" cy="11" r="1.6" fill="#F4F6FA" />
+        </svg>
+        <p id="sim-frost-title" class="frost-title">Looking away</p>
+        <p id="sim-frost-sub" class="frost-sub">Look back to reveal or press Ctrl+Alt+Shift+G</p>
+      </div>
+    </div>
+  </div>
+
+  <p id="sim-explain" class="stage-caption" role="status" aria-live="polite">
+    Screen stays crisp and uninterrupted while you are looking at your desk.
+  </p>
+</div>
+
+<style>
+  .stage-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .stage-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .stage-try {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    margin-right: 0.25rem;
+  }
+
+  .stage-btn {
+    min-height: 36px;
+    padding: 0.4rem 0.85rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .stage-btn:hover {
+    color: var(--ink-primary);
+    border-color: var(--hairline-strong);
+  }
+
+  .stage-btn.is-active {
+    background: var(--obsidian-950);
+    color: #ffffff;
+    border-color: var(--obsidian-950);
+  }
+
+  .screen-frame {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-height: 250px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--obsidian-950);
+    border: 1px solid var(--obsidian-border);
+    box-shadow: 0 24px 48px rgba(14, 17, 22, 0.14);
+  }
+
+  @media (min-width: 560px) {
+    .screen-frame {
+      aspect-ratio: 16 / 10;
+      min-height: 280px;
+    }
+  }
+
+  .mock-desktop {
+    min-width: 0;
+    height: 100%;
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: filter 220ms ease, transform 220ms ease;
+  }
+
+  .screen-frame[data-covered="true"] .mock-desktop {
+    filter: blur(18px);
+    transform: scale(0.985);
+  }
+
+  .mock-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--obsidian-border);
+  }
+
+  .mock-file {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--obsidian-ink);
+  }
+
+  .mock-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ok-dark);
+    background: rgba(108, 203, 95, 0.12);
+    border: 1px solid rgba(108, 203, 95, 0.3);
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  .mock-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 1rem;
+    gap: 0.85rem;
+  }
+
+  .mock-panel {
+    background: #171c26;
+    border: 1px solid #283040;
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .mock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid #232a38;
+  }
+
+  .mock-label {
+    font-size: 0.82rem;
+    color: var(--obsidian-muted);
+  }
+
+  .mock-amount {
+    font-size: 0.96rem;
+    color: var(--obsidian-ink);
+  }
+
+  .mock-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #f3c16c;
+    background: rgba(243, 193, 108, 0.12);
+    padding: 0.14rem 0.45rem;
+    border-radius: 4px;
+  }
+
+  .mock-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #c5cedb;
+  }
+
+  .mock-tray {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--obsidian-muted);
+  }
+
+  .mock-frost {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem;
+    background: radial-gradient(circle at 50% 45%, rgba(28, 36, 48, 0.78), rgba(14, 17, 22, 0.94));
+    backdrop-filter: blur(18px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+
+  .screen-frame[data-covered="true"] .mock-frost {
+    opacity: 1;
+  }
+
+  .frost-eye {
+    margin-inline: auto;
+    margin-bottom: 0.65rem;
+  }
+
+  .frost-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 650;
+    color: #f4f6fa !important;
+  }
+
+  .frost-sub {
+    margin: 0.35rem 0 0;
+    font-size: 0.85rem;
+    color: #b8c0cc !important;
+  }
+
+  .stage-caption {
+    margin: 0.75rem 0 0;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+</style>
+
+<script>
+  type ModeKey = 'clear' | 'away' | 'nearby';
+
+  const MODES: Record<ModeKey, { covered: boolean; title: string; sub: string; explain: string }> = {
+    clear: {
+      covered: false,
+      title: 'Looking at screen',
+      sub: '',
+      explain: 'Screen stays crisp and uninterrupted while you are looking at your desk.'
+    },
+    away: {
+      covered: true,
+      title: 'Looking away',
+      sub: 'Look back to reveal or press Ctrl+Alt+Shift+G',
+      explain: 'Turn your head away briefly and GAZE frosts over your display automatically.'
+    },
+    nearby: {
+      covered: true,
+      title: 'Someone else is nearby',
+      sub: 'Stays protected until clear · Ctrl+Alt+Shift+G to override',
+      explain: 'If someone steps into view behind you, GAZE blurs your screen right away.'
+    }
+  };
+
+  const btns = document.querySelectorAll<HTMLButtonElement>('.stage-btn');
+  const screenEl = document.getElementById('hero-screen');
+  const titleEl = document.getElementById('sim-frost-title');
+  const subEl = document.getElementById('sim-frost-sub');
+  const explainEl = document.getElementById('sim-explain');
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.mode as ModeKey | undefined;
+      if (!mode || !(mode in MODES)) return;
+      const spec = MODES[mode];
+
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      if (screenEl) screenEl.dataset.covered = spec.covered ? 'true' : 'false';
+      if (titleEl) titleEl.textContent = spec.title;
+      if (subEl) subEl.textContent = spec.sub;
+      if (explainEl) explainEl.textContent = spec.explain;
+    });
+  });
+</script>

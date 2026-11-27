@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="tileGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E2128"/>
+      <stop offset="100%" stop-color="#111317"/>
+    </linearGradient>
+    <radialGradient id="irisGlow" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#353B47"/>
+      <stop offset="100%" stop-color="#1C2027"/>
+    </radialGradient>
+  </defs>
+  <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#tileGrad)" stroke="#333842" stroke-width="3"/>
+  <!-- Architectural eye contour -->
+  <path d="M 44,128 A 99.7,99.7 0 0 1 212,128 A 99.7,99.7 0 0 1 44,128 Z"
+        fill="#15181E" stroke="#F2F4F8" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Frosted iris ring & pupil -->
+  <circle cx="128" cy="128" r="35" fill="url(#irisGlow)" stroke="#B8C0CC" stroke-width="6.5"/>
+  <circle cx="128" cy="128" r="15.5" fill="#0B0D10"/>
+  <!-- Specular optical catchlight -->
+  <circle cx="137.5" cy="118.5" r="5.8" fill="#FFFFFF"/>
+</svg>

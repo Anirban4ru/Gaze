@@ -1,0 +1,582 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSimulator from '../components/HeroSimulator.astro';
+
+const repoUrl = 'https://github.com/Anirban4ru/Gaze';
+const installerUrl = `${repoUrl}/releases/download/v1.0.0/Gaze-1.0.0.exe`;
+const checksumUrl = `${repoUrl}/releases/download/v1.0.0/Gaze-1.0.0.exe.sha256`;
+
+const faqs = [
+  {
+    q: 'Does GAZE record video or send anything over the internet?',
+    a: 'No. Everything runs locally on your PC. Camera frames stay in memory only, nothing is written to disk, and GAZE opens zero network connections.'
+  },
+  {
+    q: 'Which operating systems work today? Is macOS supported?',
+    a: 'GAZE works on Windows 11 and Windows 10 (22H2+, x64). macOS and Linux are not currently available.'
+  },
+  {
+    q: 'Does it break Zoom, Teams, or Google Meet screen sharing?',
+    a: 'No. GAZE excludes its blur overlay from Windows screen capture so video calls keep running normally. If an app locks the webcam exclusively, you can also pause monitoring from the taskbar tray.'
+  },
+  {
+    q: 'Will glancing down at my keyboard or a second monitor trigger it?',
+    a: 'During setup, a 30-second calibration learns your screen edges and keyboard glance so normal desk movement stays uninterrupted.'
+  },
+  {
+    q: 'Why does Windows SmartScreen warn when opening the installer?',
+    a: 'New open-source Windows binaries downloaded directly from GitHub start unsigned until broader adoption enables community signing. You can verify the SHA-256 checksum first, then click "More info" and "Run anyway".'
+  },
+  {
+    q: 'How do I uncover immediately or uninstall cleanly?',
+    a: 'Press Ctrl+Alt+Shift+G at any time to clear protection and pause monitoring immediately. You can uninstall anytime from Windows Settings with zero leftover background services.'
+  }
+];
+---
+
+<BaseLayout
+  title="GAZE — Automatic Screen Privacy for Windows"
+  description="GAZE blurs your Windows screen the moment you look away or someone steps behind you. 100% offline, open source, and free."
+  pathname="/"
+>
+  <!-- Viewport 1: Hero & Interactive Stage -->
+  <section class="section section-hero">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="pill-note">Free &amp; open source &middot; Windows 10 &amp; 11</span>
+        <h1>Look away.<br />Covered.</h1>
+        <p class="lead">
+          GAZE uses your webcam locally on your PC to blur your screen the instant you turn away or someone walks up behind you. Look back, and it clears smoothly.
+        </p>
+
+        <div class="hero-ctas">
+          <a href={installerUrl} class="btn btn-primary">Download for Windows</a>
+          <a href="#how-it-works" class="btn btn-secondary">See how it works</a>
+        </div>
+
+        <p class="hero-meta">
+          v1.0.0 &middot; Runs 100% offline &middot; Zero saved frames &middot; macOS not available today
+        </p>
+      </div>
+
+      <HeroSimulator />
+    </div>
+  </section>
+
+  <!-- Viewport 2: How It Works (3 Clear Steps) -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="section-center">
+        <h2>Private in three calm steps</h2>
+        <p class="lead" style="margin-inline: auto;">
+          Set up your viewing posture once, then let GAZE protect your screen automatically from the system tray.
+        </p>
+      </div>
+
+      <div class="steps-three">
+        <article class="step-box">
+          <span class="big-num">1</span>
+          <h3>Quick posture setup</h3>
+          <p>
+            Look toward your screen corners and keyboard once during onboarding so normal glances while working never blur.
+          </p>
+        </article>
+
+        <article class="step-box">
+          <span class="big-num">2</span>
+          <h3>Runs quietly in tray</h3>
+          <p>
+            Stays in your Windows notification area with minimal battery drain, zero popups, and zero internet traffic.
+          </p>
+        </article>
+
+        <article class="step-box">
+          <span class="big-num">3</span>
+          <h3>Frosts before eyes read</h3>
+          <p>
+            Turn away or get a bystander behind you? Connected monitors frost over right away and clear when you look back.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Viewport 3: In Action (Clean Alternating Real UI Story) -->
+  <section id="screenshots" class="section">
+    <div class="container">
+      <div class="section-center">
+        <h2>See GAZE in action</h2>
+        <p class="lead" style="margin-inline: auto;">
+          Real screenshots from the Windows 11 app &mdash; designed to stay quiet when clear and unmistakable when covered.
+        </p>
+      </div>
+
+      <div class="showcase-list">
+        <article class="showcase-row">
+          <div class="showcase-text">
+            <span class="step-code mono">01</span>
+            <h3>Smooth frosted glass over every monitor</h3>
+            <p>
+              Covers sensitive windows, code, or financial sheets across all attached displays within milliseconds while hiding the overlay from Zoom or Teams screen shares.
+            </p>
+          </div>
+          <figure class="showcase-media">
+            <img
+              src="/images/frost-overlay.png"
+              alt="GAZE frosted privacy overlay covering a Windows desktop cleanly"
+              width="1920"
+              height="1080"
+              loading="lazy"
+            />
+          </figure>
+        </article>
+
+        <article class="showcase-row is-flipped">
+          <div class="showcase-text">
+            <span class="step-code mono">02</span>
+            <h3>Built right for Windows 11</h3>
+            <p>
+              Matches your Light or Dark Windows theme, shows active rules at a glance with no distracting webcam feed on Home, and closes cleanly down to tray protection.
+            </p>
+            <div class="theme-switch" role="group" aria-label="Preview Dark or Light app theme">
+              <button type="button" class="theme-btn is-active" data-theme-img="/images/home-dark.png" aria-pressed="true">Dark</button>
+              <button type="button" class="theme-btn" data-theme-img="/images/home-light.png" aria-pressed="false">Light</button>
+            </div>
+          </div>
+          <figure class="showcase-media">
+            <img
+              id="home-theme-img"
+              src="/images/home-dark.png"
+              alt="GAZE home control window in Windows 11 theme"
+              width="1470"
+              height="1050"
+              loading="lazy"
+            />
+          </figure>
+        </article>
+
+        <article class="showcase-row">
+          <div class="showcase-text">
+            <span class="step-code mono">03</span>
+            <h3>Tuned to your desk and keyboard</h3>
+            <p>
+              A guided 6-pose calibration learns where your displays sit and accounts for looking down at your keyboard, cutting false triggers in real work setups.
+            </p>
+          </div>
+          <figure class="showcase-media">
+            <img
+              src="/images/onboarding-calibrate-dark.png"
+              alt="GAZE 6-pose onboarding calibration wizard screen"
+              width="1091"
+              height="847"
+              loading="lazy"
+            />
+          </figure>
+        </article>
+
+        <article class="showcase-row is-flipped">
+          <div class="showcase-text">
+            <span class="step-code mono">04</span>
+            <h3>Adjust blur or escape in one shortcut</h3>
+            <p>
+              Fine-tune blur strength, dark tint, presets, or multi-monitor rules anytime. Press <span class="kbd">Ctrl</span>+<span class="kbd">Alt</span>+<span class="kbd">G</span> to cover manually, or <span class="kbd">Ctrl</span>+<span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">G</span> to uncover right away.
+            </p>
+          </div>
+          <figure class="showcase-media">
+            <img
+              src="/images/settings-overlay-dark.png"
+              alt="GAZE overlay customization settings screen with live preview"
+              width="1470"
+              height="1050"
+              loading="lazy"
+            />
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Viewport 4: Privacy & Trust (Plain 6-Card Grid) -->
+  <section id="privacy" class="section">
+    <div class="container">
+      <div class="section-center">
+        <h2>Your camera stays yours</h2>
+        <p class="lead" style="margin-inline: auto;">
+          Built from the ground up with no cloud dependency, no stored video, and clear limits.
+        </p>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-box">
+          <h3>Works 100% offline</h3>
+          <p>Runs locally using Windows CPU inference. Zero accounts, zero analytics, and zero outbound network calls.</p>
+        </div>
+        <div class="trust-box">
+          <h3>Zero saved photos or video</h3>
+          <p>Camera frames stay strictly in volatile memory during monitoring and are never written to disk.</p>
+        </div>
+        <div class="trust-box">
+          <h3>Honest camera LED</h3>
+          <p>Pausing protection or locking Windows shuts the camera worker down completely, turning the indicator light off.</p>
+        </div>
+        <div class="trust-box">
+          <h3>Multi-monitor support</h3>
+          <p>Covers every monitor connected to your laptop or only the primary display, scaled properly per DPI.</p>
+        </div>
+        <div class="trust-box">
+          <h3>Safe fallback rules</h3>
+          <p>If your webcam gets unplugged or covered in darkness, GAZE protects conservatively instead of failing open.</p>
+        </div>
+        <div class="trust-box">
+          <h3>Open source &amp; honest limits</h3>
+          <p>MIT-licensed on GitHub. Software overlays cannot block physical phone cameras or Windows UAC/Lock prompts (<a href={`${repoUrl}/blob/main/docs/governance/LIMITATIONS.md`} target="_blank" rel="noopener noreferrer">details</a>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Viewport 5: Simple Download & Clean FAQ -->
+  <section id="download" class="section">
+    <div class="container">
+      <div class="download-box">
+        <div>
+          <h2>Download GAZE for Windows</h2>
+          <p>
+            v1.0.0 &middot; Windows 11 &amp; Windows 10 (22H2+, x64) &middot; Per-user setup (no admin prompt)
+          </p>
+        </div>
+        <div class="download-btns">
+          <a href={installerUrl} class="btn btn-primary">Download Gaze-1.0.0.exe</a>
+          <a href={repoUrl} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+
+        <details class="hash-drawer">
+          <summary>Verify SHA-256 checksum &amp; SmartScreen note</summary>
+          <div class="drawer-body">
+            <p>
+              Existing <code>v1.0.0</code> downloads are currently <strong>unsigned</strong> (initial free open-source signing via SignPath Foundation awaits broader community adoption). If Windows SmartScreen appears, check the <a href={checksumUrl}>companion <code>.sha256</code> file</a> first, then click <strong>More info &rarr; Run anyway</strong>. See the <a href={`${repoUrl}/blob/main/docs/governance/CODE_SIGNING_POLICY.md`} target="_blank" rel="noopener noreferrer">Code Signing Policy</a>.
+            </p>
+            <pre class="mono"><code>(Get-FileHash .\Gaze-1.0.0.exe -Algorithm SHA256).Hash.ToLowerInvariant() -eq (Get-Content .\Gaze-1.0.0.exe.sha256).Split(' ')[0].Trim()</code></pre>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section" style="padding-top: 0; border-top: 0;">
+    <div class="container">
+      <div class="faq-header">
+        <h2>Questions &amp; answers</h2>
+      </div>
+      <div class="faq-stack">
+        {faqs.map((item) => (
+          <details class="faq-card">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.25rem, 5vw, 3.75rem);
+    align-items: center;
+  }
+
+  .hero-layout > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 960px) {
+    .hero-layout {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    }
+  }
+
+  .pill-note {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 1.15rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block: 1.75rem 1.1rem;
+  }
+
+  .hero-meta {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .steps-three {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 780px) {
+    .steps-three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .step-box {
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    padding: 1.75rem 1.5rem;
+  }
+
+  .big-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--obsidian-950);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .step-box p {
+    margin-bottom: 0;
+    font-size: 0.96rem;
+  }
+
+  .showcase-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 6vw, 4.75rem);
+  }
+
+  .showcase-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  .showcase-row > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 860px) {
+    .showcase-row {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+    .showcase-row.is-flipped .showcase-text {
+      order: 2;
+    }
+    .showcase-row.is-flipped .showcase-media {
+      order: 1;
+    }
+  }
+
+  .step-code {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .showcase-text p {
+    font-size: 1rem;
+    max-width: 44ch;
+  }
+
+  .showcase-media {
+    margin: 0;
+    background: var(--obsidian-950);
+    border: 1px solid var(--obsidian-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(14, 17, 22, 0.1);
+  }
+
+  .showcase-media img {
+    width: 100%;
+    display: block;
+  }
+
+  .theme-switch {
+    display: inline-flex;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    padding: 0.25rem;
+    background: var(--bg-subtle);
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+  }
+
+  .theme-btn {
+    min-height: 32px;
+    padding: 0.25rem 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .theme-btn.is-active {
+    background: var(--bg-card);
+    color: var(--ink-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 680px) {
+    .trust-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 980px) {
+    .trust-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .trust-box {
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    padding: 1.45rem;
+  }
+
+  .trust-box p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+  }
+
+  .download-box {
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .download-box h2 {
+    margin-bottom: 0.4rem;
+  }
+
+  .download-box p {
+    margin-bottom: 0;
+  }
+
+  .download-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hash-drawer {
+    border-top: 1px solid var(--hairline);
+    padding-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .hash-drawer summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .drawer-body {
+    margin-top: 0.85rem;
+  }
+
+  .drawer-body p {
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .drawer-body pre {
+    margin: 0;
+    padding: 0.85rem;
+    background: var(--obsidian-950);
+    color: #9bb8e8;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.8rem;
+  }
+
+  .faq-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .faq-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    max-width: 50rem;
+  }
+
+  .faq-card {
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.25rem;
+  }
+
+  .faq-card summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink-primary);
+    list-style-position: inside;
+  }
+
+  .faq-card p {
+    margin: 0.65rem 0 0;
+    font-size: 0.95rem;
+  }
+</style>
+
+<script>
+  const themeBtns = document.querySelectorAll<HTMLButtonElement>('.theme-btn');
+  const homeImg = document.getElementById('home-theme-img') as HTMLImageElement | null;
+
+  themeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextSrc = btn.dataset.themeImg;
+      if (!nextSrc || !homeImg) return;
+      themeBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      homeImg.src = nextSrc;
+    });
+  });
+</script>

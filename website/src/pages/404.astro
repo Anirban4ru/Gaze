@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found (404) — GAZE"
+  description="The requested page does not exist on this GAZE site."
+  pathname="/404/"
+>
+  <section class="section">
+    <div class="container" style="max-width: 42rem;">
+      <p class="eyebrow">404 / Not found</p>
+      <h1>This view does not exist.</h1>
+      <p class="lead">
+        The link you opened may have moved, or the address may contain a typo. Return to the main overview or jump directly to the Windows v1.0.0 download section.
+      </p>
+      <div class="hero-actions">
+        <a href="/" class="btn btn-primary">Return home</a>
+        <a href="/#download" class="btn btn-secondary">Windows downloads</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability
+    url: https://github.com/Anirban4ru/Gaze/blob/main/SECURITY.md
+    about: Read responsible vulnerability reporting steps before posting security bugs publicly.
+  - name: Roadmap & Scope
+    url: https://github.com/Anirban4ru/Gaze/blob/main/ROADMAP.md
+    about: Check current Windows scope and non-goals before suggesting large platform changes.
+  - name: User Guide & Troubleshooting
+    url: https://github.com/Anirban4ru/Gaze/blob/main/docs/USER_GUIDE.md
+    about: Camera permission, calibration, and tray setup instructions.

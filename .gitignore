@@ -45,8 +45,12 @@ tools/perf/*.csv
 tools/screenshots/*.png
 tools/screenshots/*.bmp
 
-# Node / JetBrains
+# Node / Website / JetBrains
 node_modules/
+website/dist/
+website/.astro/
+website/test-results/
+website/playwright-report/
 .idea/
 
 # Keep model manifest and tooling scripts

@@ -1,0 +1,68 @@
+name: Bug Report
+description: Report unexpected behavior, crashes, overlay issues, or camera detection bugs on Windows.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue. Please keep descriptions factual and reproducible.
+        **Privacy reminder:** Never attach webcam video, face photos, or screenshots showing private windows, credentials, or personal paths.
+
+  - type: input
+    id: gaze_version
+    attributes:
+      label: GAZE Version
+      description: Version shown in About settings or installer filename.
+      placeholder: "v1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows Version & Build
+      description: Run `winver` or `systeminfo` (redact computer name if pasting).
+      placeholder: "Windows 11 24H2 (Build 26100)"
+    validations:
+      required: true
+
+  - type: input
+    id: camera_display
+    attributes:
+      label: Camera & Monitor Setup
+      description: Built-in or USB webcam, display count, DPI scaling (e.g., single laptop screen at 150% DPI).
+      placeholder: "Integrated 720p webcam, 1 monitor @ 150% DPI"
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What Happened?
+      description: Describe what went wrong and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: Steps to Reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Diagnostic Notes (Optional)
+      description: Relevant log lines from `%LOCALAPPDATA%\GAZE\logs\` with personal filenames or usernames removed.
+
+  - type: checkboxes
+    id: privacy_confirm
+    attributes:
+      label: Privacy & Issue Hygiene
+      options:
+        - label: I removed any personal data, unredacted desktop screenshots, and camera media from this report.
+          required: true

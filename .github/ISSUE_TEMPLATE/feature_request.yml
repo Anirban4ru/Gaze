@@ -1,0 +1,31 @@
+name: Feature Request
+description: Suggest an improvement to GAZE's protection behavior, calibration, accessibility, or documentation.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check `ROADMAP.md` and `docs/governance/LIMITATIONS.md` first to see what fits GAZE's local-only Windows scope.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: Describe the real situation where GAZE currently falls short.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Behavior
+      description: How should GAZE behave cleanly without compromising privacy or simplicity?
+    validations:
+      required: true
+
+  - type: textarea
+    id: privacy_impact
+    attributes:
+      label: Privacy, Performance, or Compatibility Considerations
+      description: Any constraints around battery impact, multi-monitor setups, camera hardware, or accessibility.

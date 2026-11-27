@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dotnet-build-and-test:
+    name: Build, Static Gates & Tests (Windows)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Check toolchain versions
+        shell: pwsh
+        run: dotnet --info
+
+      - name: Restore dependencies (locked mode)
+        shell: pwsh
+        run: dotnet restore GAZE.slnx --locked-mode
+
+      - name: Run static privacy, placeholder, and contrast gates
+        shell: pwsh
+        run: |
+          ./tools/check-no-network.ps1
+          ./tools/check-no-placeholders.ps1
+          ./tools/contrast-check.ps1
+
+      - name: Build solution in Release
+        shell: pwsh
+        run: dotnet build GAZE.slnx -c Release --no-restore --nologo
+
+      - name: Check cached ONNX models
+        id: cache-models
+        uses: actions/cache@v4
+        with:
+          path: models/*.onnx
+          key: gaze-onnx-models-${{ hashFiles('models/manifest.json') }}
+
+      - name: Verify cached ONNX models (when present)
+        if: steps.cache-models.outputs.cache-hit == 'true'
+        shell: pwsh
+        run: ./tools/verify-models.ps1
+
+      - name: Run automated tests (with ONNX models)
+        if: steps.cache-models.outputs.cache-hit == 'true'
+        shell: pwsh
+        run: |
+          # Exclude interactive desktop/OCR UI tests on headless Windows Server runners
+          dotnet test GAZE.slnx -c Release --no-build --nologo --logger "trx;LogFileName=ci-results.trx" --results-directory TestResults --filter "FullyQualifiedName!~Gaze.App.Tests&FullyQualifiedName!~OverlayManagerTests&FullyQualifiedName!~ReadabilityOcrTests&FullyQualifiedName!~LiveVisionProcessIntegrationTests&FullyQualifiedName!~ManualPrivacyEndToEndTests&FullyQualifiedName!~ProcessSupervisionTests"
+
+      - name: Run automated tests (without cached ONNX models)
+        if: steps.cache-models.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          # Exclude model-file tests and interactive desktop UI/OCR suites when model cache is absent on PR runners
+          dotnet test GAZE.slnx -c Release --no-build --nologo --logger "trx;LogFileName=ci-results.trx" --results-directory TestResults --filter "FullyQualifiedName!~ModelManifestVerifier&FullyQualifiedName!~YuNetDetector_EnforcesMultipleOf32Dimensions&FullyQualifiedName!~Gaze.App.Tests&FullyQualifiedName!~OverlayManagerTests&FullyQualifiedName!~ReadabilityOcrTests&FullyQualifiedName!~LiveVisionProcessIntegrationTests&FullyQualifiedName!~ManualPrivacyEndToEndTests&FullyQualifiedName!~ProcessSupervisionTests"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dotnet-test-results
+          path: TestResults/**/*.trx
+          if-no-files-found: warn
+
+  website-build:
+    name: Website Static Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install dependencies and build static site
+        run: |
+          npm ci
+          npm run build

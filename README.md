@@ -14,6 +14,9 @@
     <a href="#releases">
       <img src="https://img.shields.io/badge/Download_GAZE-v1.0.0_Windows_Installer-2F6FED?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDNoOC41djguNUgzVjN6bTkuNSAwSDIxdjguNWgtOC41VjN6TTMgMTIuNWg4LjVWMjFIM3YtOC41em05LjUgMEgyMVYyMWgtOC41di04LjV6Ii8%2BPC9zdmc%2B" alt="Download GAZE v1.0.0 Windows Installer" />
     </a>
+    <a href="https://github.com/Anirban4ru/Gaze">
+      <img src="https://img.shields.io/badge/View_Source-GitHub-1E2128?style=for-the-badge&logo=github&logoColor=white" alt="View source on GitHub" />
+    </a>
   </p>
 
   <p>
@@ -32,12 +35,16 @@
 
   <p>
     <a href="#what-gaze-does">Overview</a> &nbsp;&middot;&nbsp;
-    <a href="#releases">Releases</a> &nbsp;&middot;&nbsp;
+    <a href="#releases">Releases &amp; Quick Start</a> &nbsp;&middot;&nbsp;
+    <a href="#privacy--limitations">Privacy &amp; Limitations</a> &nbsp;&middot;&nbsp;
     <a href="#screenshots">Screenshots</a> &nbsp;&middot;&nbsp;
     <a href="#how-it-works">How It Works</a> &nbsp;&middot;&nbsp;
     <a href="#benchmarks">Benchmarks</a> &nbsp;&middot;&nbsp;
-    <a href="#architecture">Architecture</a> &nbsp;&middot;&nbsp;
     <a href="#documentation">Docs</a>
+  </p>
+
+  <p>
+    <sub>Supported today: <strong>Windows 11</strong> &amp; <strong>Windows 10 (22H2+, x64)</strong> &nbsp;&middot;&nbsp; macOS is not currently supported (<a href="ROADMAP.md">Roadmap</a>)</sub>
   </p>
 
   <br />
@@ -52,25 +59,33 @@
 
 ## What GAZE Does
 
-GAZE runs quietly in the Windows notification area and protects sensitive work the moment your attention leaves the screen or another person steps into view.
+GAZE is an open-source Windows desktop utility built for developers, remote and caf&eacute; workers, and anyone handling confidential work in shared spaces. Running quietly in the Windows notification area, it monitors local webcam pose signals in volatile RAM to protect your screen when you look away, step away, or someone enters behind you.
 
-- **Instant Look-Away & Absence Protection** &mdash; Smoothly blurs every connected monitor when you look away from your screen, turn your head, or walk away, and clears immediately when you return.
-- **Shoulder-Surfing Guard** &mdash; Detects a second face entering behind or beside you and engages the privacy overlay before onlookers can read your display.
-- **Calibrated to Your Desk** &mdash; A guided 6-pose calibration maps your natural center posture, monitor edges, and keyboard glances so everyday movement causes zero false triggers.
-- **Zero-Cloud Privacy Guarantee** &mdash; All camera frames stay in volatile RAM inside an isolated worker process (`GAZE.Vision.exe`) with zero outbound network sockets, zero saved images, and physical webcam LED transparency.
-- **Always Under Your Control** &mdash; Use **`Ctrl+Alt+G`** to toggle Manual Privacy anytime, or **`Ctrl+Alt+Shift+G`** for Emergency Reveal &amp; Pause Monitoring.
+- **Instant Look-Away & Absence Protection** &mdash; Covers connected displays with frosted glass when your attention leaves the screen or you step away from your desk, then clears once you look back steadily.
+- **Shoulder-Surfing Detection** &mdash; Watches for an additional face in frame behind or beside you and engages privacy protection conservatively until clear.
+- **Calibrated to Your Desk** &mdash; A guided 6-pose calibration maps your neutral posture, screen edges, and keyboard glances so everyday movement causes minimal false triggers.
+- **100% On-Device &amp; Offline** &mdash; Executes vision inference inside an isolated child process (`GAZE.Vision.exe`) with zero accounts, zero network sockets, zero telemetry, and zero saved frames. See the [Privacy Guarantee](docs/governance/PRIVACY.md) and [Known Limitations](docs/governance/LIMITATIONS.md).
+- **Always Escapable** &mdash; Use **`Ctrl+Alt+G`** to toggle Manual Privacy anytime, or **`Ctrl+Alt+Shift+G`** for Emergency Reveal &amp; Pause Monitoring.
 
 ---
 
 ## Releases
 
-Prebuilt Windows installers (`Windows 10 22H2+` and `Windows 11`, x64) are published on [GitHub Releases](https://github.com/Anirban4ru/Gaze/releases). Installation runs per user in `%LOCALAPPDATA%\Programs\GAZE` with no administrator elevation required.
+Prebuilt Windows x64 installers (**Windows 11** and **Windows 10 22H2+**) are published on [GitHub Releases](https://github.com/Anirban4ru/Gaze/releases). macOS builds are not available.
 
 | Artifact | Purpose | Download |
 |---|---|---|
 | **`Gaze-1.0.0.exe`** | Per-user Windows installer (`GAZE.exe` + `GAZE.Vision.exe` + ONNX models) | [v1.0.0 Installer](https://github.com/Anirban4ru/Gaze/releases/download/v1.0.0/Gaze-1.0.0.exe) |
 | **`Gaze-1.0.0.exe.sha256`** | Companion SHA-256 verification file | [v1.0.0 Checksum](https://github.com/Anirban4ru/Gaze/releases/download/v1.0.0/Gaze-1.0.0.exe.sha256) |
 | **Release Notes** | Summary of v1.0.0 capabilities and changes | [`docs/releases/v1.0.0.md`](docs/releases/v1.0.0.md) |
+| **Code Signing Policy** | Build provenance, roles, and SignPath Foundation status | [`docs/governance/CODE_SIGNING_POLICY.md`](docs/governance/CODE_SIGNING_POLICY.md) |
+
+### Quick Start
+
+1. Download **`Gaze-1.0.0.exe`** (and optionally verify its checksum below).
+2. Run the installer &mdash; it installs per user into `%LOCALAPPDATA%\Programs\GAZE` with no administrator UAC prompt required.
+3. Follow the 8-step first-run wizard to confirm Windows camera access, complete 6-pose calibration, and run the 10-second safety test.
+4. Control monitoring anytime from the system tray or with **`Ctrl+Alt+G`** / **`Ctrl+Alt+Shift+G`**.
 
 <details>
 <summary><strong>Verify SHA-256 checksum in PowerShell (optional)</strong></summary>
@@ -82,7 +97,18 @@ Prebuilt Windows installers (`Windows 10 22H2+` and `Windows 11`, x64) are publi
 </details>
 
 > [!NOTE]
-> **Windows SmartScreen &amp; Code Signing:** Free open-source Windows code signing for GAZE has been submitted to the **[SignPath Foundation](https://signpath.org/)**. While signing onboarding completes, Windows SmartScreen may display an unrecognized-app prompt on `Gaze-1.0.0.exe` &mdash; click **More info &rarr; Run anyway** after verifying the SHA-256 checksum above.
+> **Windows SmartScreen &amp; Code Signing (`Unsigned Today`):** Initial free open-source signing via the **[SignPath Foundation](https://signpath.org/)** was **declined at this early stage** because SignPath requires broader public visibility and community adoption (GitHub stars, forks, contributors, and external discussions) before issuing a Foundation certificate. Existing `v1.0.0` downloads are **unsigned**, so click **More info &rarr; Run anyway** after verifying the SHA-256 checksum above. Read the full [Code Signing Policy](docs/governance/CODE_SIGNING_POLICY.md).
+
+---
+
+## Privacy &amp; Limitations
+
+GAZE operates strictly offline, never writes webcam images or biometric templates to disk, and is verified by CI checks ([`tools/check-no-network.ps1`](tools/check-no-network.ps1)) that forbid outbound network APIs in shipped code. At the same time, computer-vision protection has honest physical and OS boundaries:
+
+- **What it covers:** Look-away, head turn, desk absence, and visible bystanders within your webcam's field of view under adequate lighting.
+- **What it cannot block:** External phone/hardware cameras, people completely outside camera FoV, or Windows Secure Desktop prompts (`Ctrl+Alt+Del`, UAC, Lock Screen).
+
+Inspect full guarantees in [`docs/governance/PRIVACY.md`](docs/governance/PRIVACY.md) and platform boundaries in [`docs/governance/LIMITATIONS.md`](docs/governance/LIMITATIONS.md).
 
 ---
 
@@ -165,12 +191,12 @@ All numbers below are directly measured on the release build (`GAZE.slnx`) and r
 
 | Metric | Measured Result | Verification Source |
 |---|---|---|
-| **Layer-0 Safety Cover Latency** | **`< 2 ms`** to full opaque cover | [`PERFORMANCE_REPORT.md`](docs/PERFORMANCE_REPORT.md) |
-| **Blurred Text Recovery (OCR)** | **`0.0%`** readable across `100%–200%` DPI | [`DECISIONS.md`](docs/DECISIONS.md) |
-| **Vision Pipeline Cycle (`Stable`)** | **`9.05 ms`** mean (`0.05 ms` motion gate, `0.01 ms` SVD pose) | [`PERFORMANCE_REPORT.md`](docs/PERFORMANCE_REPORT.md) |
-| **3D Head Pose Accuracy** | **`0.0000°`** exact / **`0.3683°`** perturbed MAE (`125` orientations) | [`CV_EVALUATION.md`](docs/CV_EVALUATION.md) |
-| **Hot-Path GC Pressure** | **`0 Gen0 / 0 Gen1 / 0 Gen2`** over `1,000` frames | [`PERFORMANCE_REPORT.md`](docs/PERFORMANCE_REPORT.md) |
-| **Steady-State Resource Usage** | **`1.8% – 2.9%` CPU**, **`0.0%` idle GPU** (`35.60 MB` + `70.17 MB` WS) | [`PERFORMANCE_REPORT.md`](docs/PERFORMANCE_REPORT.md) |
+| **Layer-0 Safety Cover Latency** | **`< 2 ms`** to full opaque cover | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
+| **Blurred Text Recovery (OCR)** | **`0.0%`** readable across `100%–200%` DPI | [`DECISIONS.md`](docs/architecture/DECISIONS.md) |
+| **Vision Pipeline Cycle (`Stable`)** | **`9.05 ms`** mean (`0.05 ms` motion gate, `0.01 ms` SVD pose) | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
+| **3D Head Pose Accuracy** | **`0.0000°`** exact / **`0.3683°`** perturbed MAE (`125` orientations) | [`CV_EVALUATION.md`](docs/architecture/CV_EVALUATION.md) |
+| **Hot-Path GC Pressure** | **`0 Gen0 / 0 Gen1 / 0 Gen2`** over `1,000` frames | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
+| **Steady-State Resource Usage** | **`1.8% – 2.9%` CPU**, **`0.0%` idle GPU** (`35.60 MB` + `70.17 MB` WS) | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
 | **Automated Test Suite** | **`94 / 94`** passing across `6` test assemblies | `tests/*.Tests` |
 
 ---
@@ -194,15 +220,26 @@ All numbers below are directly measured on the release build (`GAZE.slnx`) and r
 
 ```text
 .
-├── .github/workflows/       # GitHub Actions release pipeline
-├── docs/                    # Architecture, privacy, benchmarks, CV eval, user guide & screenshots
-├── models/                  # Pinned YuNet & MediaPipe ONNX models + SHA-256 manifest
-├── src/                     # 9 modular C# 13 / .NET 10 projects (GAZE.slnx)
-├── tests/                   # 6 test suites + Gaze.Testing harness (94 tests total)
-├── tools/                   # Static privacy/contrast/placeholder gates, cv-eval, perf & Inno Setup
+├── .github/
+│   ├── ISSUE_TEMPLATE/        # Bug report & feature request forms
+│   └── workflows/             # CI and release build workflows
+├── docs/
+│   ├── architecture/          # System design, benchmarks, CV eval, ADRs & dependencies
+│   ├── assets/                # UI screenshots & social preview image
+│   ├── governance/            # Privacy, signing policy, limitations & triage guide
+│   ├── releases/              # Version release notes
+│   └── USER_GUIDE.md          # Setup, calibration, hotkeys & troubleshooting
+├── models/                    # ONNX model manifest & SHA-256 verification metadata
+├── src/                       # 9 modular C# 13 / .NET 10 projects (GAZE.slnx)
+├── tests/                     # 6 test suites + Gaze.Testing harness (94 tests total)
+├── tools/                     # Build, test, packaging & static quality/privacy gates
+├── website/                   # Static Astro product showcase website
 ├── CHANGELOG.md
-├── LICENSE                  # MIT License
-└── THIRD_PARTY_NOTICES.md   # Runtime and model attributions
+├── CONTRIBUTING.md
+├── LICENSE                    # MIT License
+├── ROADMAP.md
+├── SECURITY.md
+└── THIRD_PARTY_NOTICES.md
 ```
 
 </details>
@@ -214,13 +251,18 @@ All numbers below are directly measured on the release build (`GAZE.slnx`) and r
 | Document | Description |
 |---|---|
 | [User Guide](docs/USER_GUIDE.md) | Installation, 6-pose posture calibration, tray menu, hotkeys, and troubleshooting |
-| [System Architecture](docs/ARCHITECTURE.md) | Process isolation, state machine transitions, capture ladder, and IPC protocol |
-| [Privacy Guarantee](docs/PRIVACY.md) | RAM-only guarantees, zero-network static verification, ACLs, and data deletion |
-| [Performance Report](docs/PERFORMANCE_REPORT.md) | Memory footprint, frame-time distributions, GC telemetry, and CPU/GPU measurements |
-| [CV Evaluation](docs/CV_EVALUATION.md) | Synthetic 3D head-pose accuracy (`SVD MAE`) and landmark sensitivity analysis |
-| [Architectural Decisions](docs/DECISIONS.md) | Engineering decision log (`ADR-001` through `ADR-026`) and OCR blur validation |
-| [Known Limitations](docs/LIMITATIONS.md) | Optical/lighting boundaries, Windows platform constraints, and fail-safe design |
-| [Dependencies & Notices](docs/DEPENDENCIES.md) | Core package inventory and [third-party attributions](THIRD_PARTY_NOTICES.md) |
+| [System Architecture](docs/architecture/ARCHITECTURE.md) | Process isolation, state machine transitions, capture ladder, and IPC protocol |
+| [Privacy Guarantee](docs/governance/PRIVACY.md) | RAM-only guarantees, zero-network static verification, ACLs, and data deletion |
+| [Code Signing Policy](docs/governance/CODE_SIGNING_POLICY.md) | Build provenance, maintainer roles, and code-signing status |
+| [Performance Report](docs/architecture/PERFORMANCE_REPORT.md) | Memory footprint, frame-time distributions, GC telemetry, and CPU/GPU measurements |
+| [CV Evaluation](docs/architecture/CV_EVALUATION.md) | Synthetic 3D head-pose accuracy (`SVD MAE`) and landmark sensitivity analysis |
+| [Architectural Decisions](docs/architecture/DECISIONS.md) | Engineering decision log (`ADR-001` through `ADR-026`) and OCR blur validation |
+| [Known Limitations](docs/governance/LIMITATIONS.md) | Optical/lighting boundaries, Windows platform constraints, and fail-safe design |
+| [Feedback Guide](docs/governance/FEEDBACK_GUIDE.md) | Issue diagnostics, safe log redaction, and Discussions categories |
+| [Dependencies & Notices](docs/architecture/DEPENDENCIES.md) | Core package inventory and [third-party attributions](THIRD_PARTY_NOTICES.md) |
+| [Roadmap](ROADMAP.md) | Current Windows maintenance scope, planned exploration, and non-goals |
+| [Contributing](CONTRIBUTING.md) | Development setup, build/test workflow, privacy rules, and PR expectations |
+| [Security Policy](SECURITY.md) | Responsible vulnerability reporting guidance |
 | [Changelog](CHANGELOG.md) | Version history and release highlights |
 
 ---

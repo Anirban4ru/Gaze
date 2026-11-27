@@ -1,0 +1,188 @@
+---
+const repoUrl = 'https://github.com/Anirban4ru/Gaze';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand-link" aria-label="GAZE home">
+      <img src="/favicon.svg" alt="" width="30" height="30" class="brand-mark" />
+      <span class="brand-name">GAZE</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary navigation">
+      <a href="/#how-it-works">How it works</a>
+      <a href="/#screenshots">In action</a>
+      <a href="/#privacy">Privacy</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href={repoUrl} class="nav-gh" target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+      <a href="/#download" class="btn btn-primary btn-sm">Download</a>
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <div class="container mobile-nav-inner">
+      <a href="/#how-it-works">How it works</a>
+      <a href="/#screenshots">In action</a>
+      <a href="/#privacy">Privacy</a>
+      <a href="/#faq">FAQ</a>
+      <a href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/#download" class="btn btn-primary btn-sm">Download for Windows</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(243, 243, 243, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 64px;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--ink-primary);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-mark {
+    border-radius: 7px;
+  }
+
+  .nav-desktop {
+    display: none;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .nav-desktop a,
+  .nav-gh {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    text-decoration: none;
+  }
+
+  .nav-desktop a:hover,
+  .nav-gh:hover {
+    color: var(--ink-primary);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .nav-gh,
+  .header-actions .btn-primary {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    color: var(--ink-primary);
+    cursor: pointer;
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--hairline);
+    background: var(--bg-card);
+    padding-block: 1rem 1.25rem;
+  }
+
+  .mobile-nav-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .mobile-nav-inner a:not(.btn) {
+    color: var(--ink-primary);
+    text-decoration: none;
+    font-weight: 500;
+    padding-block: 0.3rem;
+  }
+
+  @media (min-width: 760px) {
+    .nav-desktop {
+      display: flex;
+    }
+    .nav-gh,
+    .header-actions .btn-primary {
+      display: inline-flex;
+    }
+    .menu-toggle,
+    .mobile-nav {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const nav = document.getElementById('mobile-nav');
+  if (btn && nav) {
+    const closeNav = () => {
+      nav.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', 'false');
+    };
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      if (expanded) closeNav();
+      else {
+        nav.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNav));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        closeNav();
+        btn.focus();
+      }
+    });
+  }
+</script>
