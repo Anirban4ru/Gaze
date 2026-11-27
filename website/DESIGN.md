@@ -1,7 +1,7 @@
 # GAZE Website Design System
 
-**Visual Direction:** Burnt Sienna warm charcoal dark theme (`#0b0908` canvas, `#140f0d` glass surfaces) built around the four-swatch Burnt Sienna palette (`#E35336` coral terracotta, `#F5F5DC` cream ivory ink, `#F4A460` sandy amber highlight, `#A0522D` sienna earth borders) with Framer Motion choreography.
+**Visual Direction:** Quiet matte warm-charcoal editorial surface (`#121110` canvas, `#191715` / `#1B1917` matte surfaces, subtle `rgba(245, 245, 220, 0.09)` borders) paired with restrained Burnt Sienna accents (`#E35336`, `#F5F5DC`, `#F4A460`, `#A0522D`) and zero neon glow or heavy gradient flourishes.
 
-- **Typography:** Self-hosted `Plus Jakarta Sans` for crisp geometric display & body copy and `JetBrains Mono` for shortcuts, hashes, and hardware readouts.
-- **UX Clarity:** Interactive hero playground with custom animated SVGs, 3 animated setup/protection cards, Bento privacy grid, real Windows 11 Dark/Light captures, and collapsible checksum & FAQ disclosures.
-- **Accessibility:** WCAG AA contrast checked (`#0b0908` dark ink on `#E35336` / `#F4A460` buttons; `#F5F5DC` cream on dark surfaces & `#A0522D`), keyboard focus states, and `prefers-reduced-motion` support throughout.
+- **Typography:** Self-hosted `Plus Jakarta Sans` and `JetBrains Mono` for clear typographic hierarchy and local-only asset serving.
+- **Organization:** Structured two-column FAQ layout grouped by topic (`Privacy & Camera`, `Windows & Setup`), calm step diagrams, interactive desktop playground, and explicit onboarding consent & privacy disclosures.
+- **Security:** Strict CSP & `Permissions-Policy` HTTP headers in `vercel.json`, SHA-pinned GitHub Actions workflows, WCAG AA contrast, and `prefers-reduced-motion` support.

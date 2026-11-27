@@ -3,7 +3,7 @@ import { REPO_URL, VERSION } from '@/lib/constants';
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-[#A0522D]/25 bg-[#090706] py-14 text-sm text-[#b4a796]">
+    <footer className="mt-auto border-t border-[#F5F5DC]/[0.08] bg-[#0F0E0D] py-14 text-sm text-[#9C9488]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div className="md:col-span-1">
@@ -13,12 +13,12 @@ export function Footer() {
                 alt=""
                 width={26}
                 height={26}
-                className="rounded-md ring-1 ring-[#F4A460]/30"
+                className="rounded-md border border-[#F5F5DC]/15"
               />
               <span className="font-bold tracking-tight">GAZE</span>
             </div>
-            <p className="mt-3 max-w-xs leading-relaxed text-[#b4a796]">
-              Automatic frosted screen protection for Windows 10 and 11. 100% offline, MIT licensed.
+            <p className="mt-3 max-w-xs leading-relaxed text-[#9C9488]">
+              Automatic frosted screen protection for Windows 10 and 11. Offline, local-only, MIT licensed.
             </p>
           </div>
 
@@ -147,19 +147,19 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#A0522D]/20 pt-6 text-xs text-[#8f8273]">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#F5F5DC]/[0.07] pt-6 text-xs text-[#7D756B]">
           <p>
             GAZE v{VERSION} &middot; Windows 10 &amp; 11 &middot;{' '}
             <a
               href={`${REPO_URL}/blob/main/LICENSE`}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-[#A0522D]/50 hover:text-[#F5F5DC]"
+              className="underline decoration-[#F5F5DC]/20 hover:text-[#F5F5DC]"
             >
               MIT License
             </a>
           </p>
-          <p>Built cleanly for local-first Windows privacy</p>
+          <p>Local-first desktop screen privacy</p>
         </div>
       </div>
     </footer>

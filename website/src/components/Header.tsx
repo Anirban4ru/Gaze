@@ -25,7 +25,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#A0522D]/25 bg-[#0b0908]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[#F5F5DC]/[0.08] bg-[#121110]/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
@@ -35,12 +35,12 @@ export function Header() {
           <img
             src="/favicon.svg"
             alt=""
-            width={30}
-            height={30}
-            className="rounded-lg ring-1 ring-[#F4A460]/30"
+            width={28}
+            height={28}
+            className="rounded-lg border border-[#F5F5DC]/15"
           />
           <span className="text-base font-bold tracking-tight text-[#F5F5DC]">GAZE</span>
-          <span className="hidden rounded-full border border-[#A0522D]/45 bg-[#A0522D]/20 px-2 py-0.5 font-mono text-[11px] font-medium text-[#F4A460] sm:inline-block">
+          <span className="hidden rounded-md border border-[#F5F5DC]/10 bg-[#1B1917] px-2 py-0.5 font-mono text-[11px] font-medium text-[#C2B9AC] sm:inline-block">
             v{VERSION}
           </span>
         </Link>
@@ -50,21 +50,21 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-[#c7baa8] transition-colors hover:text-[#F5F5DC]"
+              className="text-sm font-medium text-[#B8AFA2] transition-colors hover:text-[#F5F5DC]"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <a
             href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-lg border border-[#A0522D]/45 bg-[#161210] px-3 py-1.5 text-sm font-medium text-[#F5F5DC] transition hover:border-[#F4A460]/50 hover:bg-[#221a16] md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-[#F5F5DC]/12 bg-[#191715] px-3 py-1.5 text-sm font-medium text-[#E5DFD2] transition hover:border-[#F5F5DC]/25 hover:bg-[#221F1C] md:inline-flex"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
             </svg>
             <span>GitHub</span>
@@ -72,7 +72,7 @@ export function Header() {
 
           <a
             href="/#download"
-            className="hidden items-center gap-1.5 rounded-lg bg-[#E35336] px-3.5 py-1.5 text-sm font-bold text-[#0b0908] shadow-[0_0_24px_rgba(227,83,54,0.38)] transition hover:bg-[#F4A460] md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg bg-[#E35336] px-3.5 py-1.5 text-sm font-bold text-[#121110] transition hover:bg-[#d64a2e] md:inline-flex"
           >
             <Download className="h-4 w-4" />
             <span>Download</span>
@@ -85,7 +85,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label="Toggle navigation menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#A0522D]/45 bg-[#161210] text-[#F5F5DC] transition hover:bg-[#221a16] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#F5F5DC]/12 bg-[#191715] text-[#F5F5DC] transition hover:bg-[#221F1C] md:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -100,16 +100,16 @@ export function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-[#A0522D]/25 bg-[#120d0b] md:hidden"
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="overflow-hidden border-t border-[#F5F5DC]/[0.08] bg-[#161412] md:hidden"
           >
-            <div className="flex flex-col gap-3 px-4 py-4">
+            <div className="flex flex-col gap-2 px-4 py-4">
               {navLinks.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-lg px-2 py-1.5 text-sm font-medium text-[#d6cbb9] transition hover:bg-white/[0.05] hover:text-[#F5F5DC]"
+                  className="rounded-lg px-2 py-2 text-sm font-medium text-[#D6CFC2] transition hover:bg-[#1F1C19] hover:text-[#F5F5DC]"
                 >
                   {item.label}
                 </a>
@@ -119,14 +119,14 @@ export function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-2 py-1.5 text-sm font-medium text-[#d6cbb9] transition hover:bg-white/[0.05] hover:text-[#F5F5DC]"
+                className="rounded-lg px-2 py-2 text-sm font-medium text-[#D6CFC2] transition hover:bg-[#1F1C19] hover:text-[#F5F5DC]"
               >
                 GitHub
               </a>
               <a
                 href="/#download"
                 onClick={() => setOpen(false)}
-                className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#E35336] px-4 py-2.5 text-sm font-bold text-[#0b0908] transition hover:bg-[#F4A460]"
+                className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#E35336] px-4 py-2.5 text-sm font-bold text-[#121110] transition hover:bg-[#d64a2e]"
               >
                 <Download className="h-4 w-4" />
                 Download for Windows

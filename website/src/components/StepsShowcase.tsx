@@ -27,7 +27,7 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
   return (
     <div
       aria-hidden="true"
-      className="mb-5 flex h-40 w-full items-center justify-center overflow-hidden rounded-xl border border-[#A0522D]/30 bg-[#0d0a08]"
+      className="mb-5 flex h-40 w-full items-center justify-center overflow-hidden rounded-lg border border-[#F5F5DC]/[0.08] bg-[#141210]"
     >
       {kind === 'calibrate' && (
         <svg viewBox="0 0 280 140" className="h-full w-full max-w-[280px]" fill="none">
@@ -37,13 +37,13 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
             width="152"
             height="84"
             rx="8"
-            fill="#1a1310"
-            stroke="#5c3624"
-            strokeWidth="1.6"
+            fill="#1D1A17"
+            stroke="#443D36"
+            strokeWidth="1.5"
           />
-          <rect x="72" y="26" width="136" height="68" rx="4" fill="#100c0a" />
-          <path d="M126 102h28l4 10h-36l4-10Z" fill="#5c3624" />
-          <rect x="108" y="112" width="64" height="4" rx="2" fill="#7c472d" />
+          <rect x="72" y="26" width="136" height="68" rx="4" fill="#121110" />
+          <path d="M126 102h28l4 10h-36l4-10Z" fill="#443D36" />
+          <rect x="108" y="112" width="64" height="4" rx="2" fill="#595047" />
 
           <rect
             x="86"
@@ -51,8 +51,8 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
             width="108"
             height="12"
             rx="4"
-            fill="#1a1310"
-            stroke="#5c3624"
+            fill="#1D1A17"
+            stroke="#443D36"
             strokeWidth="1.4"
           />
           <line
@@ -60,7 +60,7 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
             y1="127"
             x2="184"
             y2="127"
-            stroke="#7c472d"
+            stroke="#595047"
             strokeWidth="2"
             strokeDasharray="6 4"
           />
@@ -68,15 +68,15 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
           <path
             d="M140 60 L88 40 L192 40 L140 127 Z"
             stroke="#F4A460"
-            strokeOpacity="0.4"
+            strokeOpacity="0.35"
             strokeWidth="1.4"
             strokeDasharray="4 4"
           />
 
-          <circle cx="88" cy="40" r="4.5" fill="#2a1c16" stroke="#b4a796" strokeWidth="1.6" />
-          <circle cx="192" cy="40" r="4.5" fill="#2a1c16" stroke="#b4a796" strokeWidth="1.6" />
+          <circle cx="88" cy="40" r="4.5" fill="#2A2521" stroke="#9C9488" strokeWidth="1.5" />
+          <circle cx="192" cy="40" r="4.5" fill="#2A2521" stroke="#9C9488" strokeWidth="1.5" />
           <circle cx="140" cy="60" r="5" fill="#F4A460" />
-          <circle cx="140" cy="127" r="4.5" fill="#2a1c16" stroke="#b4a796" strokeWidth="1.6" />
+          <circle cx="140" cy="127" r="4.5" fill="#2A2521" stroke="#9C9488" strokeWidth="1.5" />
 
           <motion.g
             animate={{
@@ -84,7 +84,7 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
               y: [60, 40, 40, 127, 60]
             }}
             transition={{
-              duration: 5.8,
+              duration: 6,
               repeat: Infinity,
               ease: 'easeInOut'
             }}
@@ -94,17 +94,17 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
               cy="0"
               r="11"
               stroke="#E35336"
-              strokeWidth="1.8"
+              strokeWidth="1.6"
               fill="#E35336"
-              fillOpacity="0.22"
+              fillOpacity="0.16"
             />
-            <circle cx="0" cy="0" r="3.5" fill="#F5F5DC" />
+            <circle cx="0" cy="0" r="3.2" fill="#F5F5DC" />
           </motion.g>
 
           <motion.g
             transform="translate(226, 26)"
-            animate={{ opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2.9, repeat: Infinity }}
+            animate={{ opacity: [0.55, 1, 0.55] }}
+            transition={{ duration: 3, repeat: Infinity }}
           >
             <rect
               x="0"
@@ -112,15 +112,15 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
               width="34"
               height="20"
               rx="10"
-              fill="#A0522D"
-              fillOpacity="0.35"
+              fill="#24211D"
               stroke="#F4A460"
+              strokeOpacity="0.6"
               strokeWidth="1.2"
             />
             <path
               d="M11 10.2l3.5 3.3 7.5-7"
               stroke="#F5F5DC"
-              strokeWidth="1.8"
+              strokeWidth="1.7"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -136,17 +136,17 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
             width="166"
             height="28"
             rx="7"
-            fill="#1a1310"
-            stroke="#5c3624"
+            fill="#1D1A17"
+            stroke="#443D36"
             strokeWidth="1.5"
           />
-          <rect x="30" y="102" width="12" height="12" rx="3" fill="#E35336" fillOpacity="0.35" />
-          <rect x="47" y="102" width="12" height="12" rx="3" fill="#2a1c16" />
-          <line x1="72" y1="108" x2="108" y2="108" stroke="#5c3624" strokeWidth="3" strokeLinecap="round" />
+          <rect x="30" y="102" width="12" height="12" rx="3" fill="#E35336" fillOpacity="0.3" />
+          <rect x="47" y="102" width="12" height="12" rx="3" fill="#2A2521" />
+          <line x1="72" y1="108" x2="108" y2="108" stroke="#443D36" strokeWidth="3" strokeLinecap="round" />
 
           <motion.g
-            animate={{ y: [0, -3, 0] }}
-            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+            animate={{ y: [0, -2.5, 0] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
           >
             <rect
               x="36"
@@ -154,34 +154,34 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
               width="84"
               height="54"
               rx="7"
-              fill="#19120e"
-              stroke="#E35336"
-              strokeOpacity="0.55"
-              strokeWidth="1.5"
+              fill="#1D1A17"
+              stroke="#F5F5DC"
+              strokeOpacity="0.18"
+              strokeWidth="1.4"
             />
-            <rect x="45" y="32" width="34" height="4" rx="2" fill="#7c472d" />
+            <rect x="45" y="32" width="34" height="4" rx="2" fill="#595047" />
             <rect
               x="45"
               y="42"
               width="66"
               height="22"
               rx="4"
-              fill="#100c0a"
-              stroke="#45281a"
+              fill="#141210"
+              stroke="#342E28"
               strokeWidth="1"
             />
             <circle cx="57" cy="53" r="3" fill="#F4A460" />
-            <rect x="64" y="51" width="36" height="4" rx="2" fill="#d6cbb9" />
+            <rect x="64" y="51" width="36" height="4" rx="2" fill="#C9C2B6" />
           </motion.g>
 
           <motion.path
             d="M126 52 Q154 56 158 92"
             stroke="#F4A460"
-            strokeWidth="1.6"
+            strokeWidth="1.5"
             strokeDasharray="4 4"
             strokeLinecap="round"
             animate={{ strokeDashoffset: [0, -16] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
           />
 
           <g transform="translate(158, 108)">
@@ -190,10 +190,10 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
               cy="0"
               r="14"
               fill="#F4A460"
-              animate={{ scale: [0.85, 1.5], opacity: [0.45, 0] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
+              animate={{ scale: [0.85, 1.4], opacity: [0.32, 0] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeOut' }}
             />
-            <rect x="-12" y="-11" width="24" height="22" rx="6" fill="#100c0a" stroke="#F4A460" strokeOpacity="0.6" />
+            <rect x="-12" y="-11" width="24" height="22" rx="6" fill="#141210" stroke="#F4A460" strokeOpacity="0.45" />
             <path
               d="M-8 0c2.2-3.4 4.8-5 8-5s5.8 1.6 8 5c-2.2 3.4-4.8 5-8 5s-5.8-1.6-8-5Z"
               stroke="#F5F5DC"
@@ -209,14 +209,14 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
               width="58"
               height="90"
               rx="10"
-              fill="#1a1310"
-              stroke="#5c3624"
+              fill="#1D1A17"
+              stroke="#443D36"
               strokeWidth="1.4"
             />
             <path
               d="M18 33a6.5 6.5 0 0 1 12.2-2.6A5 5 0 1 1 33 40H19a4.5 4.5 0 0 1-1-8.9Z"
-              fill="#2a1c16"
-              stroke="#b4a796"
+              fill="#2A2521"
+              stroke="#9C9488"
               strokeWidth="1.4"
             />
             <line
@@ -225,7 +225,7 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
               x2="43"
               y2="20"
               stroke="#E35336"
-              strokeWidth="1.9"
+              strokeWidth="1.8"
               strokeLinecap="round"
             />
             <text
@@ -262,24 +262,24 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
             width="156"
             height="92"
             rx="9"
-            fill="#1a1310"
-            stroke="#5c3624"
-            strokeWidth="1.6"
+            fill="#1D1A17"
+            stroke="#443D36"
+            strokeWidth="1.5"
           />
-          <rect x="36" y="28" width="140" height="76" rx="5" fill="#0d0a08" />
-          <path d="M94 112h24l4 10H90l4-10Z" fill="#5c3624" />
-          <rect x="77" y="122" width="58" height="4" rx="2" fill="#7c472d" />
+          <rect x="36" y="28" width="140" height="76" rx="5" fill="#121110" />
+          <path d="M94 112h24l4 10H90l4-10Z" fill="#443D36" />
+          <rect x="77" y="122" width="58" height="4" rx="2" fill="#595047" />
 
-          <rect x="48" y="40" width="56" height="6" rx="3" fill="#E35336" fillOpacity="0.65" />
-          <rect x="48" y="53" width="114" height="5" rx="2.5" fill="#2c1d16" />
-          <rect x="48" y="64" width="96" height="5" rx="2.5" fill="#2c1d16" />
-          <rect x="48" y="75" width="70" height="5" rx="2.5" fill="#F4A460" fillOpacity="0.5" />
+          <rect x="48" y="40" width="56" height="6" rx="3" fill="#E35336" fillOpacity="0.6" />
+          <rect x="48" y="53" width="114" height="5" rx="2.5" fill="#2A2521" />
+          <rect x="48" y="64" width="96" height="5" rx="2.5" fill="#2A2521" />
+          <rect x="48" y="75" width="70" height="5" rx="2.5" fill="#F4A460" fillOpacity="0.45" />
 
           <motion.g
             animate={{ opacity: [0, 0, 1, 1, 0] }}
             transition={{ duration: 4.8, times: [0, 0.25, 0.36, 0.78, 1], repeat: Infinity }}
           >
-            <rect x="36" y="28" width="140" height="76" rx="5" fill="#130d0b" fillOpacity="0.94" />
+            <rect x="36" y="28" width="140" height="76" rx="5" fill="#161412" fillOpacity="0.94" />
             <rect
               x="42"
               y="34"
@@ -287,29 +287,29 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
               height="64"
               rx="4"
               stroke="#F4A460"
-              strokeOpacity="0.45"
+              strokeOpacity="0.4"
               strokeDasharray="3 3"
             />
             <path
               d="M90 66c3.8-6 9-9 16-9s12.2 3 16 9c-3.8 6-9 9-16 9s-12.2-3-16-9Z"
               stroke="#F5F5DC"
-              strokeWidth="2"
+              strokeWidth="1.9"
             />
-            <circle cx="106" cy="66" r="4" stroke="#E35336" strokeWidth="1.7" />
+            <circle cx="106" cy="66" r="4" stroke="#E35336" strokeWidth="1.6" />
             <circle cx="106" cy="66" r="1.5" fill="#F5F5DC" />
           </motion.g>
 
           <motion.g
-            animate={{ x: [24, 0, 0, 24], opacity: [0.35, 1, 1, 0.35] }}
+            animate={{ x: [22, 0, 0, 22], opacity: [0.4, 1, 1, 0.4] }}
             transition={{ duration: 4.8, times: [0, 0.3, 0.75, 1], repeat: Infinity }}
           >
-            <circle cx="228" cy="50" r="11" fill="#431a10" stroke="#E35336" strokeWidth="1.7" />
+            <circle cx="228" cy="50" r="11" fill="#321F18" stroke="#E35336" strokeWidth="1.6" />
             <path
               d="M210 92c0-11 8-18 18-18s18 7 18 18"
-              fill="#431a10"
-              fillOpacity="0.5"
+              fill="#321F18"
+              fillOpacity="0.45"
               stroke="#E35336"
-              strokeWidth="1.7"
+              strokeWidth="1.6"
               strokeLinecap="round"
             />
           </motion.g>
@@ -317,17 +317,17 @@ function StepDiagram({ kind }: { kind: 'calibrate' | 'tray' | 'shield' }) {
           <motion.path
             d="M190 44c6 5 6 15 0 20"
             stroke="#F4A460"
-            strokeWidth="2"
+            strokeWidth="1.8"
             strokeLinecap="round"
-            animate={{ opacity: [0, 0, 0.95, 0.95, 0] }}
+            animate={{ opacity: [0, 0, 0.9, 0.9, 0] }}
             transition={{ duration: 4.8, times: [0, 0.22, 0.35, 0.75, 1], repeat: Infinity }}
           />
           <motion.path
             d="M198 38c9 8 9 24 0 32"
             stroke="#E35336"
-            strokeWidth="2"
+            strokeWidth="1.8"
             strokeLinecap="round"
-            animate={{ opacity: [0, 0, 0.85, 0.85, 0] }}
+            animate={{ opacity: [0, 0, 0.8, 0.8, 0] }}
             transition={{ duration: 4.8, times: [0, 0.26, 0.38, 0.75, 1], repeat: Infinity }}
           />
         </svg>
@@ -342,20 +342,20 @@ export function StepsShowcase() {
       {steps.map((step, i) => (
         <motion.article
           key={step.num}
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, delay: i * 0.08, ease: 'easeOut' }}
-          className="glass-card rounded-2xl p-6 transition-colors"
+          transition={{ duration: 0.38, delay: i * 0.06, ease: 'easeOut' }}
+          className="matte-card rounded-xl p-6"
         >
           <StepDiagram kind={step.kind} />
           <div className="mb-2.5 flex items-center gap-3">
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#A0522D]/35 font-mono text-xs font-bold text-[#F4A460] ring-1 ring-[#E35336]/55">
+            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#A0522D]/60 bg-[#A0522D]/25 font-mono text-xs font-bold text-[#F4A460]">
               {step.num}
             </span>
             <h3 className="text-base font-bold tracking-tight text-[#F5F5DC]">{step.title}</h3>
           </div>
-          <p className="text-sm leading-relaxed text-[#c7baa8]">{step.body}</p>
+          <p className="text-sm leading-relaxed text-[#B8AFA2]">{step.body}</p>
         </motion.article>
       ))}
     </div>
