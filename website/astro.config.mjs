@@ -1,7 +1,12 @@
 import { defineConfig } from 'astro/config';
 
-// Set SITE_URL in the deployment environment for canonical URLs and sitemap generation.
-const SITE_URL = process.env.SITE_URL || 'https://example.com';
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const cloudflareUrl = process.env.CF_PAGES_URL;
+const SITE_URL =
+  process.env.SITE_URL ||
+  (vercelHost ? `https://${vercelHost}` : '') ||
+  cloudflareUrl ||
+  'https://example.com';
 
 export default defineConfig({
   site: SITE_URL,

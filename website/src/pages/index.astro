@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSimulator from '../components/HeroSimulator.astro';
+import StepVisual from '../components/StepVisual.astro';
+import TrustIcon from '../components/TrustIcon.astro';
 
 const repoUrl = 'https://github.com/Anirban4ru/Gaze';
 const installerUrl = `${repoUrl}/releases/download/v1.0.0/Gaze-1.0.0.exe`;
@@ -75,24 +77,33 @@ const faqs = [
 
       <div class="steps-three">
         <article class="step-box">
-          <span class="big-num">1</span>
-          <h3>Quick posture setup</h3>
+          <StepVisual kind="calibrate" />
+          <div class="step-head">
+            <span class="big-num">1</span>
+            <h3>Quick posture setup</h3>
+          </div>
           <p>
             Look toward your screen corners and keyboard once during onboarding so normal glances while working never blur.
           </p>
         </article>
 
         <article class="step-box">
-          <span class="big-num">2</span>
-          <h3>Runs quietly in tray</h3>
+          <StepVisual kind="tray" />
+          <div class="step-head">
+            <span class="big-num">2</span>
+            <h3>Runs quietly in tray</h3>
+          </div>
           <p>
             Stays in your Windows notification area with minimal battery drain, zero popups, and zero internet traffic.
           </p>
         </article>
 
         <article class="step-box">
-          <span class="big-num">3</span>
-          <h3>Frosts before eyes read</h3>
+          <StepVisual kind="shield" />
+          <div class="step-head">
+            <span class="big-num">3</span>
+            <h3>Frosts before eyes read</h3>
+          </div>
           <p>
             Turn away or get a bystander behind you? Connected monitors frost over right away and clear when you look back.
           </p>
@@ -208,26 +219,32 @@ const faqs = [
 
       <div class="trust-grid">
         <div class="trust-box">
+          <TrustIcon kind="offline" />
           <h3>Works 100% offline</h3>
           <p>Runs locally using Windows CPU inference. Zero accounts, zero analytics, and zero outbound network calls.</p>
         </div>
         <div class="trust-box">
+          <TrustIcon kind="ram" />
           <h3>Zero saved photos or video</h3>
           <p>Camera frames stay strictly in volatile memory during monitoring and are never written to disk.</p>
         </div>
         <div class="trust-box">
+          <TrustIcon kind="led" />
           <h3>Honest camera LED</h3>
           <p>Pausing protection or locking Windows shuts the camera worker down completely, turning the indicator light off.</p>
         </div>
         <div class="trust-box">
+          <TrustIcon kind="monitors" />
           <h3>Multi-monitor support</h3>
           <p>Covers every monitor connected to your laptop or only the primary display, scaled properly per DPI.</p>
         </div>
         <div class="trust-box">
+          <TrustIcon kind="fallback" />
           <h3>Safe fallback rules</h3>
           <p>If your webcam gets unplugged or covered in darkness, GAZE protects conservatively instead of failing open.</p>
         </div>
         <div class="trust-box">
+          <TrustIcon kind="opensource" />
           <h3>Open source &amp; honest limits</h3>
           <p>MIT-licensed on GitHub. Software overlays cannot block physical phone cameras or Windows UAC/Lock prompts (<a href={`${repoUrl}/blob/main/docs/governance/LIMITATIONS.md`} target="_blank" rel="noopener noreferrer">details</a>).</p>
         </div>
@@ -339,21 +356,32 @@ const faqs = [
     background: var(--bg-card);
     border: 1px solid var(--hairline);
     border-radius: var(--radius-md);
-    padding: 1.75rem 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .step-head h3 {
+    margin: 0;
   }
 
   .big-num {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: var(--obsidian-950);
     color: #ffffff;
     font-weight: 700;
-    font-size: 0.95rem;
-    margin-bottom: 1rem;
+    font-size: 0.875rem;
   }
 
   .step-box p {

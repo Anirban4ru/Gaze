@@ -1,5 +1,5 @@
 ---
-// Simple, human-readable interactive preview showing GAZE protecting a laptop screen.
+// Interactive laptop stage demonstrating GAZE's local detection states with clear animated SVGs.
 ---
 
 <div class="stage-wrap">
@@ -16,12 +16,15 @@
     </button>
   </div>
 
-  <div class="screen-frame" id="hero-screen" data-covered="false">
-    <!-- Clean everyday Windows desktop workspace -->
+  <div class="screen-frame" id="hero-screen" data-covered="false" data-mode="clear">
+    <!-- Everyday Windows workspace -->
     <div class="mock-desktop" aria-hidden="true">
       <div class="mock-topbar">
         <span class="mock-file">Quarterly Notes &mdash; Personal</span>
-        <span id="sim-status-pill" class="mock-status is-clear">Protected &middot; Screen clear</span>
+        <span class="mock-status">
+          <span class="status-dot"></span>
+          Protected &middot; Screen clear
+        </span>
       </div>
 
       <div class="mock-content">
@@ -40,24 +43,76 @@
           </div>
         </div>
 
-        <div class="mock-tray">
-          <svg width="16" height="10" viewBox="0 0 36 22" fill="none" aria-hidden="true">
-            <path d="M2 11C6.5 4.2 12 1.5 18 1.5C24 1.5 29.5 4.2 34 11C29.5 17.8 24 20.5 18 20.5C12 20.5 6.5 17.8 2 11Z" stroke="#A6AFBE" stroke-width="2.2" />
-            <circle cx="18" cy="11" r="4" fill="#6CCB5F" />
+        <!-- Live optical sightline strip visible while clear -->
+        <div class="mock-sensor-bar">
+          <div class="sensor-left">
+            <svg width="20" height="14" viewBox="0 0 36 22" fill="none">
+              <path d="M2 11C6.5 4.2 12 1.5 18 1.5C24 1.5 29.5 4.2 34 11C29.5 17.8 24 20.5 18 20.5C12 20.5 6.5 17.8 2 11Z" stroke="#A6AFBE" stroke-width="2.2" />
+              <circle cx="18" cy="11" r="4.2" fill="#6CCB5F" />
+            </svg>
+            <span>GAZE active &middot; Offline</span>
+          </div>
+
+          <svg class="sight-svg" width="112" height="22" viewBox="0 0 112 22" fill="none">
+            <!-- User head outline on left -->
+            <circle cx="12" cy="11" r="5" stroke="#8f9bae" stroke-width="1.6" />
+            <!-- Flowing optical lock beam -->
+            <line x1="22" y1="11" x2="88" y2="11" stroke="#6CCB5F" stroke-width="1.8" stroke-dasharray="5 4" class="sight-beam" />
+            <!-- Screen outline on right -->
+            <rect x="92" y="4" width="14" height="14" rx="2.5" stroke="#6CCB5F" stroke-width="1.6" fill="#6CCB5F" fill-opacity="0.14" />
           </svg>
-          <span id="sim-tray-text">GAZE active &middot; Offline on your PC</span>
         </div>
       </div>
     </div>
 
-    <!-- Frosted privacy shield overlay -->
+    <!-- Frosted privacy shield overlay with mode-specific animated SVG scene -->
     <div class="mock-frost" aria-hidden="true">
       <div class="frost-center">
-        <svg width="36" height="22" viewBox="0 0 36 22" fill="none" class="frost-eye" aria-hidden="true">
-          <path d="M2 11C6.5 4.2 12 1.5 18 1.5C24 1.5 29.5 4.2 34 11C29.5 17.8 24 20.5 18 20.5C12 20.5 6.5 17.8 2 11Z" stroke="#F4F6FA" stroke-width="2" />
-          <circle cx="18" cy="11" r="4.5" stroke="#B8C0CC" stroke-width="1.8" />
-          <circle cx="18" cy="11" r="1.6" fill="#F4F6FA" />
+        <!-- SVG shown when Looking Away -->
+        <svg viewBox="0 0 184 68" class="frost-scene scene-away" fill="none">
+          <!-- Monitor on left -->
+          <rect x="16" y="14" width="44" height="34" rx="5" fill="#171c26" stroke="#7d899d" stroke-width="1.7" />
+          <path d="M32 48h12l2 6H30l2-6Z" fill="#7d899d" />
+          <!-- Frost shield eye inside monitor -->
+          <path d="M28 31c2.8-4.2 6.2-6.2 10-6.2s7.2 2 10 6.2c-2.8 4.2-6.2 6.2-10 6.2s-7.2-2-10-6.2Z" stroke="#f4f6fa" stroke-width="1.6" />
+          <circle cx="38" cy="31" r="2.2" fill="#f4f6fa" />
+
+          <!-- Broken sightline -->
+          <line x1="68" y1="31" x2="108" y2="31" stroke="#f3c16c" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.7" />
+          <path d="M84 26l8 10M92 26l-8 10" stroke="#f3c16c" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- Head turning away on right -->
+          <g class="head-turn">
+            <circle cx="136" cy="28" r="11" fill="#232a38" stroke="#f4f6fa" stroke-width="1.8" />
+            <circle cx="141" cy="26" r="1.8" fill="#f3c16c" />
+            <path d="M120 53c0-8 7-13 16-13s16 5 16 13" stroke="#f4f6fa" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+          <path d="M150 18c6 3 8 9 7 15" stroke="#f3c16c" stroke-width="1.6" stroke-linecap="round" class="turn-arc" />
         </svg>
+
+        <!-- SVG shown when Someone Behind You -->
+        <svg viewBox="0 0 184 68" class="frost-scene scene-nearby" fill="none">
+          <!-- Monitor on left -->
+          <rect x="14" y="14" width="44" height="34" rx="5" fill="#171c26" stroke="#f3c16c" stroke-width="1.7" />
+          <path d="M30 48h12l2 6H28l2-6Z" fill="#7d899d" />
+          <path d="M26 31c2.8-4.2 6.2-6.2 10-6.2s7.2 2 10 6.2c-2.8 4.2-6.2 6.2-10 6.2s-7.2-2-10-6.2Z" stroke="#f4f6fa" stroke-width="1.6" />
+          <circle cx="36" cy="31" r="2.2" fill="#f3c16c" />
+
+          <!-- Primary user -->
+          <circle cx="104" cy="31" r="9.5" fill="#232a38" stroke="#9aa6b8" stroke-width="1.7" />
+          <path d="M90 54c0-7 6-11 14-11s14 4 14 11" stroke="#9aa6b8" stroke-width="1.7" stroke-linecap="round" />
+
+          <!-- Bystander stepping behind -->
+          <g class="nearby-intruder">
+            <circle cx="146" cy="24" r="10.5" fill="#3a2c16" stroke="#f3c16c" stroke-width="1.8" />
+            <path d="M131 53c0-8 6.5-13 15-13s15 5 15 13" fill="#3a2c16" fill-opacity="0.5" stroke="#f3c16c" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+
+          <!-- Radar detection arcs -->
+          <path d="M64 24c4.5 4 4.5 10 0 14" stroke="#f3c16c" stroke-width="1.8" stroke-linecap="round" class="radar-ring r1" />
+          <path d="M71 19c6.5 6.5 6.5 17.5 0 24" stroke="#f3c16c" stroke-width="1.8" stroke-linecap="round" class="radar-ring r2" />
+        </svg>
+
         <p id="sim-frost-title" class="frost-title">Looking away</p>
         <p id="sim-frost-sub" class="frost-sub">Look back to reveal or press Ctrl+Alt+Shift+G</p>
       </div>
@@ -120,7 +175,7 @@
     position: relative;
     width: 100%;
     max-width: 100%;
-    min-height: 250px;
+    min-height: 270px;
     border-radius: var(--radius-lg);
     overflow: hidden;
     background: var(--obsidian-950);
@@ -131,7 +186,7 @@
   @media (min-width: 560px) {
     .screen-frame {
       aspect-ratio: 16 / 10;
-      min-height: 280px;
+      min-height: 290px;
     }
   }
 
@@ -167,6 +222,9 @@
   }
 
   .mock-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-size: 0.76rem;
     font-weight: 600;
     color: var(--ok-dark);
@@ -174,6 +232,19 @@
     border: 1px solid rgba(108, 203, 95, 0.3);
     padding: 0.16rem 0.55rem;
     border-radius: 999px;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok-dark);
+    animation: dot-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes dot-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.82); }
   }
 
   .mock-content {
@@ -232,12 +303,29 @@
     color: #c5cedb;
   }
 
-  .mock-tray {
+  .mock-sensor-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 0.25rem;
+  }
+
+  .sensor-left {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     font-size: 0.78rem;
     color: var(--obsidian-muted);
+  }
+
+  .sight-beam {
+    animation: sight-flow 1.8s linear infinite;
+  }
+
+  @keyframes sight-flow {
+    to { stroke-dashoffset: -18; }
   }
 
   .mock-frost {
@@ -247,8 +335,8 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 1.5rem;
-    background: radial-gradient(circle at 50% 45%, rgba(28, 36, 48, 0.78), rgba(14, 17, 22, 0.94));
+    padding: 1.15rem;
+    background: radial-gradient(circle at 50% 45%, rgba(28, 36, 48, 0.82), rgba(14, 17, 22, 0.95));
     backdrop-filter: blur(18px);
     opacity: 0;
     pointer-events: none;
@@ -259,21 +347,73 @@
     opacity: 1;
   }
 
-  .frost-eye {
-    margin-inline: auto;
+  .frost-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .frost-scene {
+    width: 184px;
+    height: 68px;
     margin-bottom: 0.65rem;
+    display: none;
+  }
+
+  .screen-frame[data-mode="away"] .scene-away {
+    display: block;
+  }
+
+  .screen-frame[data-mode="nearby"] .scene-nearby {
+    display: block;
+  }
+
+  .head-turn {
+    transform-origin: 136px 36px;
+    animation: gentle-turn 3s ease-in-out infinite;
+  }
+
+  @keyframes gentle-turn {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+
+  .turn-arc {
+    animation: pulse-fade 2s ease-in-out infinite;
+  }
+
+  .nearby-intruder {
+    animation: step-closer 2.8s ease-in-out infinite;
+  }
+
+  @keyframes step-closer {
+    0%, 100% { transform: translateX(5px); opacity: 0.85; }
+    50% { transform: translateX(0); opacity: 1; }
+  }
+
+  .radar-ring {
+    animation: pulse-fade 1.8s ease-in-out infinite;
+  }
+
+  .r2 {
+    animation-delay: 0.28s;
+  }
+
+  @keyframes pulse-fade {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
   }
 
   .frost-title {
     margin: 0;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     font-weight: 650;
     color: #f4f6fa !important;
   }
 
   .frost-sub {
-    margin: 0.35rem 0 0;
-    font-size: 0.85rem;
+    margin: 0.3rem 0 0;
+    font-size: 0.84rem;
     color: #b8c0cc !important;
   }
 
@@ -326,7 +466,10 @@
         b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
 
-      if (screenEl) screenEl.dataset.covered = spec.covered ? 'true' : 'false';
+      if (screenEl) {
+        screenEl.dataset.covered = spec.covered ? 'true' : 'false';
+        screenEl.dataset.mode = mode;
+      }
       if (titleEl) titleEl.textContent = spec.title;
       if (subEl) subEl.textContent = spec.sub;
       if (explainEl) explainEl.textContent = spec.explain;
