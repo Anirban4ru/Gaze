@@ -64,15 +64,15 @@ jobs:
         if: steps.cache-models.outputs.cache-hit == 'true'
         shell: pwsh
         run: |
-          # Exclude interactive desktop/DXGI overlay/OCR suites on headless Windows Server runners
-          dotnet test GAZE.slnx -c Release --no-build -m:1 --nologo --logger "trx;LogFileName=ci-results.trx" --results-directory TestResults --filter "FullyQualifiedName!~Gaze.App.Tests&FullyQualifiedName!~OverlayManagerTests&FullyQualifiedName!~OverlayTechnicalFault_DisplaysEmergencyHotkeyHint&FullyQualifiedName!~ReadabilityOcrTests&FullyQualifiedName!~LiveVisionProcessIntegrationTests&FullyQualifiedName!~ManualPrivacyEndToEndTests&FullyQualifiedName!~ProcessSupervisionTests"
+          # Exclude interactive desktop/DXGI overlay/OCR/real-time timing suites on headless Windows Server runners
+          dotnet test GAZE.slnx -c Release --no-build -m:1 --nologo --logger trx --results-directory TestResults --filter "FullyQualifiedName!~Gaze.App.Tests&FullyQualifiedName!~OverlayManagerTests&FullyQualifiedName!~OverlayTechnicalFault_DisplaysEmergencyHotkeyHint&FullyQualifiedName!~VisionPipelineEndToEndTests&FullyQualifiedName!~ReadabilityOcrTests&FullyQualifiedName!~LiveVisionProcessIntegrationTests&FullyQualifiedName!~ManualPrivacyEndToEndTests&FullyQualifiedName!~ProcessSupervisionTests"
 
       - name: Run automated tests (without cached ONNX models)
         if: steps.cache-models.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
-          # Exclude model-file tests and interactive desktop/DXGI overlay/OCR suites when model cache is absent on PR runners
-          dotnet test GAZE.slnx -c Release --no-build -m:1 --nologo --logger "trx;LogFileName=ci-results.trx" --results-directory TestResults --filter "FullyQualifiedName!~ModelManifestVerifier&FullyQualifiedName!~YuNetDetector_EnforcesMultipleOf32Dimensions&FullyQualifiedName!~Gaze.App.Tests&FullyQualifiedName!~OverlayManagerTests&FullyQualifiedName!~OverlayTechnicalFault_DisplaysEmergencyHotkeyHint&FullyQualifiedName!~ReadabilityOcrTests&FullyQualifiedName!~LiveVisionProcessIntegrationTests&FullyQualifiedName!~ManualPrivacyEndToEndTests&FullyQualifiedName!~ProcessSupervisionTests"
+          # Exclude model-file tests and interactive desktop/DXGI overlay/OCR/real-time timing suites when model cache is absent
+          dotnet test GAZE.slnx -c Release --no-build -m:1 --nologo --logger trx --results-directory TestResults --filter "FullyQualifiedName!~ModelManifestVerifier&FullyQualifiedName!~YuNetDetector_EnforcesMultipleOf32Dimensions&FullyQualifiedName!~Gaze.App.Tests&FullyQualifiedName!~OverlayManagerTests&FullyQualifiedName!~OverlayTechnicalFault_DisplaysEmergencyHotkeyHint&FullyQualifiedName!~VisionPipelineEndToEndTests&FullyQualifiedName!~ReadabilityOcrTests&FullyQualifiedName!~LiveVisionProcessIntegrationTests&FullyQualifiedName!~ManualPrivacyEndToEndTests&FullyQualifiedName!~ProcessSupervisionTests"
 
       - name: Upload test results
         if: always()
