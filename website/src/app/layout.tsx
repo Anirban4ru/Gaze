@@ -5,6 +5,7 @@ import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { getSiteUrl } from '@/lib/constants';
 import { MotionProvider } from '@/components/MotionProvider';
+import { Analytics } from '@vercel/analytics/next';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <Footer />
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );

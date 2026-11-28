@@ -6,7 +6,7 @@ import { REPO_URL } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Website Privacy Notice — GAZE',
   description:
-    'How the GAZE website operates with zero analytics, zero third-party pixels, and explicit camera consent on desktop.'
+    'How the GAZE website uses cookieless first-party Vercel Web Analytics with zero cookies, zero ad pixels, and explicit desktop camera consent.'
 };
 
 export default function PrivacyPage() {
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
 
       <div className="inline-flex items-center gap-2 rounded-full border border-[#4A4A4A] bg-[#212326] px-3 py-1 text-xs font-semibold text-[#FFFFE3]">
         <ShieldCheck className="h-3.5 w-3.5 text-[#90A4B8]" />
-        Zero trackers
+        Cookieless website metrics
       </div>
 
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#FFFFE3] sm:text-4xl">
@@ -33,9 +33,9 @@ export default function PrivacyPage() {
 
       <div className="mt-8 space-y-5">
         <div className="matte-card rounded-xl p-6">
-          <h2 className="text-lg font-bold text-[#FFFFE3]">No analytics, ads, or third-party pixels</h2>
+          <h2 className="text-lg font-bold text-[#FFFFE3]">Cookieless Vercel Web Analytics only</h2>
           <p className="mt-2 text-sm leading-relaxed text-[#CBCBCB]">
-            This website uses zero analytics scripts, zero advertising pixels, zero remote web font requests, and zero tracking cookies. Strict HTTP headers block camera, microphone, and third-party network connections (connect-src &apos;self&apos;).
+            This website uses cookieless, privacy-friendly Vercel Web Analytics served from first-party origin headers (no tracking cookies, no advertising pixels, no cross-site identifiers, and no remote web font requests). Strict HTTP headers block camera, microphone, and external third-party connections (connect-src &apos;self&apos;).
           </p>
         </div>
 
