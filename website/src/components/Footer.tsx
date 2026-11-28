@@ -28,6 +28,11 @@ export function Footer() {
             </h3>
             <ul className="mt-3 space-y-2.5">
               <li>
+                <a href="/#film" className="transition hover:text-[#FFFFE3]">
+                  Launch film
+                </a>
+              </li>
+              <li>
                 <a href="/#how-it-works" className="transition hover:text-[#FFFFE3]">
                   How it works
                 </a>
