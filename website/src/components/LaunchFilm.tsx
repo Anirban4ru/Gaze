@@ -258,10 +258,6 @@ export function LaunchFilm() {
           </div>
         </div>
       </motion.div>
-
-      <p className="mt-3 text-center text-xs text-[#A6AAB0] sm:text-left">
-        60-second silent launch film · Captured directly from GAZE on Windows 11.
-      </p>
     </div>
   );
 }
