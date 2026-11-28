@@ -1,91 +1,109 @@
 <div align="center">
 
   <a href="https://github.com/Anirban4ru/Gaze">
-    <img src="src/Gaze.App/Assets/gaze-brand.svg" alt="GAZE" width="88" height="88" />
+    <img src="src/Gaze.App/Assets/gaze-brand.svg" alt="GAZE" width="84" height="84" />
   </a>
 
   <h1>GAZE</h1>
 
   <p>
-    <strong>Automatic screen privacy for Windows powered by local on-device computer vision and GPU-composited frosted glass.</strong>
+    <strong>Automatic screen privacy for Windows &mdash; blurs your display the instant you look away or someone steps behind you, running 100% offline.</strong>
   </p>
 
   <p>
-    <a href="#releases">
-      <img src="https://img.shields.io/badge/Download_GAZE-v1.0.0_Windows_Installer-2F6FED?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDNoOC41djguNUgzVjN6bTkuNSAwSDIxdjguNWgtOC41VjN6TTMgMTIuNWg4LjVWMjFIM3YtOC41em05LjUgMEgyMVYyMWgtOC41di04LjV6Ii8%2BPC9zdmc%2B" alt="Download GAZE v1.0.0 Windows Installer" />
+    <a href="https://github.com/Anirban4ru/Gaze/releases/latest">
+      <img src="https://img.shields.io/badge/Download_for_Windows-Latest_Installer-2F6FED?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDNoOC41djguNUgzVjN6bTkuNSAwSDIxdjguNWgtOC41VjN6TTMgMTIuNWg4LjVWMjFIM3YtOC41em05LjUgMEgyMVYyMWgtOC41di04LjV6Ii8%2BPC9zdmc%2B" alt="Download GAZE for Windows" />
     </a>
-    <a href="https://github.com/Anirban4ru/Gaze">
-      <img src="https://img.shields.io/badge/View_Source-GitHub-1E2128?style=for-the-badge&logo=github&logoColor=white" alt="View source on GitHub" />
+    <a href="#download--quick-start">
+      <img src="https://img.shields.io/badge/SHA--256_%26_Setup-Quick_Start-1F2328?style=for-the-badge" alt="SHA-256 and Quick Start" />
     </a>
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/C%23-13-512BD4?style=flat-square&labelColor=1E2128&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyTDMgN3YxMGw5IDUgOS01VjdsLTktNXptLTEuNiAxMy40Yy0yLjUgMC00LjItMS42LTQuMi0zLjRzMS43LTMuNCA0LjItMy40YzEuNSAwIDIuNy41IDMuMyAxLjRsLTEuNS45Yy0uNC0uNS0xLS44LTEuOC0uOC0xLjMgMC0yLjMuOC0yLjMgMS45czEgMS45IDIuMyAxLjljLjggMCAxLjQtLjMgMS44LS44bDEuNS45Yy0uNi45LTEuOCAxLjQtMy4zIDEuNHptNi42LTIuNGgtLjh2MWgtMXYtMUgxNHYtLjloMS4ydi0xSDE0di0uOWgxLjJ2LTFoMXYxaC44di0xaDF2MWgxdi45aC0xdjFoMXYuOWgtMXYxaC0xdi0xem0tLjgtMS45aC0uOHYxaC44di0xeiIvPjwvc3ZnPg%3D%3D" alt="C# 13" />
-    <img src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&labelColor=1E2128&logo=dotnet&logoColor=white" alt=".NET 10" />
-    <img src="https://img.shields.io/badge/Windows-11_%7C_10_(22H2%2B)-0078D4?style=flat-square&labelColor=1E2128&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDNoOC41djguNUgzVjN6bTkuNSAwSDIxdjguNWgtOC41VjN6TTMgMTIuNWg4LjVWMjFIM3YtOC41em05LjUgMEgyMVYyMWgtOC41di04LjV6Ii8%2BPC9zdmc%2B" alt="Windows 11 / 10" />
-    <img src="https://img.shields.io/badge/Direct3D_11-DirectComposition-0078D4?style=flat-square&labelColor=1E2128&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyTDMgN3YxMGw5IDUgOS01VjdsLTktNXptMCAyLjNMMTguNiA4IDEyIDExLjcgNS40IDggMTIgNC4zek01IDkuOGw2IDMuM3Y2LjVsLTYtMy4zVjkuOHptOCA5Ljh2LTYuNWw2LTMuM3Y2LjVsLTYgMy4zeiIvPjwvc3ZnPg%3D%3D" alt="Direct3D 11 & DirectComposition" />
-    <img src="https://img.shields.io/badge/ONNX_Runtime-Local_CV-005CED?style=flat-square&labelColor=1E2128&logo=onnx&logoColor=white" alt="ONNX Runtime" />
-    <br />
-    <img src="https://img.shields.io/badge/PowerShell-CI_%26_Gates-2B5B84?style=flat-square&labelColor=1E2128&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik00IDVsMTAgNy0xMCA3di0zbDYtNC02LTRWNXptOSAxM2g3djJoLTd2LTJ6Ii8%2BPC9zdmc%2B" alt="PowerShell" />
-    <img src="https://img.shields.io/badge/Inno_Setup-Installer-3B4252?style=flat-square&labelColor=1E2128&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMSA3LjNMMTIgMiAzIDcuM3Y5LjRMMTIgMjJsOS01LjNWNy4zem0tOS0yLjhsNi4yIDMuNi0yLjQgMS40LTYuMi0zLjZMMTIgNC41ek01LjggOC4xbDIuNC0xLjQgNi4yIDMuNi0yLjQgMS40LTYuMi0zLjZ6TTUgMTUuNlY5LjlsNiAzLjV2NS43bC02LTMuNXptOCAzLjV2LTUuN2w2LTMuNXY1LjdsLTYgMy41eiIvPjwvc3ZnPg%3D%3D" alt="Inno Setup" />
-    <img src="https://img.shields.io/badge/Privacy-100%25_Offline-238636?style=flat-square&labelColor=1E2128&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyTDQgNS42VjExYzAgNS4yIDMuNCA5LjkgOCAxMSA0LjYtMS4xIDgtNS44IDgtMTFWNS42TDEyIDJ6bTAgNWEyLjUgMi41IDAgMCAxIDIuNSAyLjVWMTFoLjVhMSAxIDAgMCAxIDEgMXY0YTEgMSAwIDAgMS0xIDFoLTZhMSAxIDAgMCAxLTEtMXYtNGExIDEgMCAwIDEgMS0xaC41VjkuNUEyLjUgMi41IDAgMCAxIDEyIDd6bS0xLjEgNGgyLjJWOS41YTEuMSAxLjEgMCAwIDAtMi4yIDBWMTF6Ii8%2BPC9zdmc%2B" alt="100% Offline" />
-    <img src="https://img.shields.io/badge/License-MIT-238636?style=flat-square&labelColor=1E2128&logo=opensourceinitiative&logoColor=white" alt="MIT License" />
-    <img src="https://img.shields.io/github/v/release/Anirban4ru/Gaze?style=flat-square&label=Release&labelColor=1E2128&color=2F6FED&logo=github&logoColor=white" alt="Latest Release" />
+    <img src="https://img.shields.io/badge/C%23_13-.NET_10-512BD4?style=flat-square&labelColor=1B1D20&logo=dotnet&logoColor=white" alt="C# 13 and .NET 10" />
+    <img src="https://img.shields.io/badge/UI-WPF_%26_Mica-0078D4?style=flat-square&labelColor=1B1D20" alt="WPF and Mica" />
+    <img src="https://img.shields.io/badge/Graphics-Direct3D_11_%2F_DComp-2B5B84?style=flat-square&labelColor=1B1D20" alt="Direct3D 11 and DirectComposition" />
+    <img src="https://img.shields.io/badge/Vision-ONNX_Runtime_(Offline)-3B4252?style=flat-square&labelColor=1B1D20&logo=onnx&logoColor=white" alt="ONNX Runtime Offline" />
+    <img src="https://img.shields.io/badge/License-MIT-2E7D32?style=flat-square&labelColor=1B1D20" alt="MIT License" />
   </p>
 
   <p>
     <a href="#what-gaze-does">Overview</a> &nbsp;&middot;&nbsp;
-    <a href="#releases">Releases &amp; Quick Start</a> &nbsp;&middot;&nbsp;
-    <a href="#privacy--limitations">Privacy &amp; Limitations</a> &nbsp;&middot;&nbsp;
+    <a href="#engineering-highlights">Engineering Highlights</a> &nbsp;&middot;&nbsp;
+    <a href="#download--quick-start">Download &amp; Setup</a> &nbsp;&middot;&nbsp;
     <a href="#screenshots">Screenshots</a> &nbsp;&middot;&nbsp;
-    <a href="#how-it-works">How It Works</a> &nbsp;&middot;&nbsp;
-    <a href="#benchmarks">Benchmarks</a> &nbsp;&middot;&nbsp;
+    <a href="#architecture">Architecture</a> &nbsp;&middot;&nbsp;
+    <a href="#privacy--limitations">Privacy</a> &nbsp;&middot;&nbsp;
     <a href="#documentation">Docs</a>
   </p>
 
   <p>
-    <sub>Supported today: <strong>Windows 11</strong> &amp; <strong>Windows 10 (22H2+, x64)</strong> &nbsp;&middot;&nbsp; macOS is not currently supported (<a href="ROADMAP.md">Roadmap</a>)</sub>
+    <sub>Supports <strong>Windows 11</strong> &amp; <strong>Windows 10 (22H2+, x64)</strong> &nbsp;&middot;&nbsp; No accounts, no cloud APIs, no saved video &nbsp;&middot;&nbsp; macOS not available (<a href="ROADMAP.md">Roadmap</a>)</sub>
   </p>
 
   <br />
 
-  <img src="docs/assets/frost-overlay.png" alt="GAZE frosted privacy overlay active over a desktop session" width="760" />
+  <img src="docs/assets/frost-overlay.png" alt="GAZE frosted privacy overlay active over a Windows desktop session" width="760" />
   <br />
-  <sub>Hardware-composited frosted-glass privacy overlay over a live desktop &mdash; instant cover in &lt; 2 ms with 0.0% OCR recovery.</sub>
+  <sub>DirectComposition frosted privacy shield engaging in under 2 ms &mdash; 0.0% readable text via OCR while keeping Zoom and Teams screen shares unaffected.</sub>
 
 </div>
 
-<br />
+---
 
 ## What GAZE Does
 
-GAZE is an open-source Windows desktop utility built for developers, remote and caf&eacute; workers, and anyone handling confidential work in shared spaces. Running quietly in the Windows notification area, it monitors local webcam pose signals in volatile RAM to protect your screen when you look away, step away, or someone enters behind you.
+Working in open offices, coffee shops, flights, or shared spaces often exposes sensitive code, client budgets, or credentials the moment you turn your head or someone walks past. **GAZE** runs quietly in your Windows system tray, watches lightweight posture cues from your webcam strictly in volatile RAM, and covers your screens before wandering eyes can read them.
 
-- **Instant Look-Away & Absence Protection** &mdash; Covers connected displays with frosted glass when your attention leaves the screen or you step away from your desk, then clears once you look back steadily.
-- **Shoulder-Surfing Detection** &mdash; Watches for an additional face in frame behind or beside you and engages privacy protection conservatively until clear.
-- **Calibrated to Your Desk** &mdash; A guided 6-pose calibration maps your neutral posture, screen edges, and keyboard glances so everyday movement causes minimal false triggers.
-- **100% On-Device &amp; Offline** &mdash; Executes vision inference inside an isolated child process (`GAZE.Vision.exe`) with zero accounts, zero network sockets, zero telemetry, and zero saved frames. See the [Privacy Guarantee](docs/governance/PRIVACY.md) and [Known Limitations](docs/governance/LIMITATIONS.md).
-- **Always Escapable** &mdash; Use **`Ctrl+Alt+G`** to toggle Manual Privacy anytime, or **`Ctrl+Alt+Shift+G`** for Emergency Reveal &amp; Pause Monitoring.
+| Capability | What It Means Day-to-Day |
+|---|---|
+| **Look-Away & Walk-Away Shield** | Automatically blurs all attached monitors when you turn away or step back from your desk, then clears smoothly once your gaze returns. |
+| **Shoulder-Surfing Protection** | Detects a second person stepping behind or beside you and engages frosted protection conservatively until your view is clear. |
+| **Posture-Calibrated to Your Desk** | An 8-step onboarding wizard with 6-pose calibration maps your display edges and downward keyboard glances so normal typing and dual-monitor work avoid false triggers. |
+| **100% On-Device & Offline** | Inference runs inside a sandboxed child process (`GAZE.Vision.exe`) with zero outbound network sockets, zero accounts, and zero saved frames or biometric profiles. |
+| **Instant Manual & Escape Hotkeys** | Press **`Ctrl+Alt+G`** to cover manually anytime, or **`Ctrl+Alt+Shift+G`** to reveal immediately and pause protection. |
 
 ---
 
-## Releases
+## Engineering Highlights
 
-Prebuilt Windows x64 installers (**Windows 11** and **Windows 10 22H2+**) are published on [GitHub Releases](https://github.com/Anirban4ru/Gaze/releases). macOS builds are not available.
+> **Built as a multi-process native Windows systems project:** combines real-time computer vision, hardware-accelerated Direct3D 11 / DirectComposition rendering, OS Job Object sandboxing, deterministic memory discipline, and static CI privacy verification.
 
-| Artifact | Purpose | Download |
+| Benchmark / Engineering Metric | Measured Result | Verification Source |
 |---|---|---|
-| **`Gaze-1.0.0.exe`** | Per-user Windows installer (`GAZE.exe` + `GAZE.Vision.exe` + ONNX models) | [v1.0.0 Installer](https://github.com/Anirban4ru/Gaze/releases/download/v1.0.0/Gaze-1.0.0.exe) |
-| **`Gaze-1.0.0.exe.sha256`** | Companion SHA-256 verification file | [v1.0.0 Checksum](https://github.com/Anirban4ru/Gaze/releases/download/v1.0.0/Gaze-1.0.0.exe.sha256) |
-| **Release Notes** | Summary of v1.0.0 capabilities and changes | [`docs/releases/v1.0.0.md`](docs/releases/v1.0.0.md) |
-| **Code Signing Policy** | Build provenance, roles, and SignPath Foundation status | [`docs/governance/CODE_SIGNING_POLICY.md`](docs/governance/CODE_SIGNING_POLICY.md) |
+| **Layer-0 Safety Cover Latency** | **`< 2 ms`** to full opaque screen cover | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
+| **Blurred Text Recovery (OCR)** | **`0.0%`** readable characters across `100%–200%` DPI | [`DECISIONS.md`](docs/architecture/DECISIONS.md) |
+| **Vision Pipeline Cycle (`Stable`)** | **`9.05 ms`** mean (`0.05 ms` motion gate, `0.01 ms` SVD pose) | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
+| **3D Head-Pose Accuracy (SVD)** | **`0.0000°`** synthetic exact / **`0.3683°`** perturbed MAE (`125` poses) | [`CV_EVALUATION.md`](docs/architecture/CV_EVALUATION.md) |
+| **Steady-State Resource Usage** | **`1.8% – 2.9%` CPU**, **`0.0%` idle GPU** (`35.60 MB` + `70.17 MB` WS) | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
+| **Hot-Path GC Allocations** | **`0 Gen0 / 0 Gen1 / 0 Gen2`** over `1,000` frames | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
+| **Automated Test Coverage** | **`94 / 94`** unit, IPC, CV & integration tests passing (`6` suites) | [`tests/`](tests) |
 
-### Quick Start
+**Core architectural design choices:**
 
-1. Download **`Gaze-1.0.0.exe`** (and optionally verify its checksum below).
-2. Run the installer &mdash; it installs per user into `%LOCALAPPDATA%\Programs\GAZE` with no administrator UAC prompt required.
-3. Follow the 8-step first-run wizard to confirm Windows camera access, complete 6-pose calibration, and run the 10-second safety test.
-4. Control monitoring anytime from the system tray or with **`Ctrl+Alt+G`** / **`Ctrl+Alt+Shift+G`**.
+- **OS Process Isolation (`Job Objects` + `User-SID ACL` Pipes):** Raw MediaFoundation camera frames stay confined inside the supervised `GAZE.Vision.exe` worker process under `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`. Only numeric head-pose metrics cross to the UI/agent host over a user-SID restricted named pipe.
+- **Zero-Leak Dual-Layer Overlay:** On trigger, a Win32 GDI topmost safety shield locks the screen in `< 2 ms` while Direct3D 11 / Direct2D `GaussianBlur` + `DirectComposition` renders an anti-banding frosted overlay (`WDA_EXCLUDEFROMCAPTURE` keeps video calls unaffected).
+- **Deterministic CI & Static Privacy Gates:** GitHub Actions runs locked NuGet restore (`--locked-mode`), checks that zero networking APIs (`HttpClient`, sockets) exist in `src/`, audits dark/light theme contrast ratios (`WCAG >= 4.5:1`), and verifies SHA-256 ONNX model integrity.
+
+---
+
+## Download & Quick Start
+
+Prebuilt per-user installers (**Windows 11** and **Windows 10 22H2+, x64**) are published on [GitHub Releases](https://github.com/Anirban4ru/Gaze/releases/latest). macOS builds are not available.
+
+| Artifact | Purpose | Link |
+|---|---|---|
+| **Latest Windows Installer** | Always points to the newest release (`GAZE.exe` + `GAZE.Vision.exe` + models) | [Download Latest Release](https://github.com/Anirban4ru/Gaze/releases/latest) |
+| **`Gaze-1.0.0.exe`** | Direct `v1.0.0` per-user installer (`59.6 MB`, no admin UAC required) | [`Gaze-1.0.0.exe`](https://github.com/Anirban4ru/Gaze/releases/download/v1.0.0/Gaze-1.0.0.exe) |
+| **`Gaze-1.0.0.exe.sha256`** | Companion SHA-256 integrity hash file | [`Gaze-1.0.0.exe.sha256`](https://github.com/Anirban4ru/Gaze/releases/download/v1.0.0/Gaze-1.0.0.exe.sha256) |
+| **Release Notes & Policy** | Changelog highlights and code-signing provenance | [`v1.0.0.md`](docs/releases/v1.0.0.md) &middot; [`CODE_SIGNING_POLICY.md`](docs/governance/CODE_SIGNING_POLICY.md) |
+
+### 4-Step Setup
+
+1. Download **`Gaze-1.0.0.exe`** (or grab the [latest release](https://github.com/Anirban4ru/Gaze/releases/latest)).
+2. Run the installer &mdash; installs per user into `%LOCALAPPDATA%\Programs\GAZE` without administrator elevation.
+3. Walk through the onboarding wizard to grant camera consent, complete the 6-pose calibration, and verify the 10-second safety test.
+4. Control protection anytime from the taskbar tray icon, **`Ctrl+Alt+G`** (toggle cover), or **`Ctrl+Alt+Shift+G`** (emergency reveal & pause).
 
 <details>
 <summary><strong>Verify SHA-256 checksum in PowerShell (optional)</strong></summary>
@@ -97,18 +115,7 @@ Prebuilt Windows x64 installers (**Windows 11** and **Windows 10 22H2+**) are pu
 </details>
 
 > [!NOTE]
-> **Windows SmartScreen &amp; Code Signing (`Unsigned Today`):** Initial free open-source signing via the **[SignPath Foundation](https://signpath.org/)** was **declined at this early stage** because SignPath requires broader public visibility and community adoption (GitHub stars, forks, contributors, and external discussions) before issuing a Foundation certificate. Existing `v1.0.0` downloads are **unsigned**, so click **More info &rarr; Run anyway** after verifying the SHA-256 checksum above. Read the full [Code Signing Policy](docs/governance/CODE_SIGNING_POLICY.md).
-
----
-
-## Privacy &amp; Limitations
-
-GAZE operates strictly offline, never writes webcam images or biometric templates to disk, and is verified by CI checks ([`tools/check-no-network.ps1`](tools/check-no-network.ps1)) that forbid outbound network APIs in shipped code. At the same time, computer-vision protection has honest physical and OS boundaries:
-
-- **What it covers:** Look-away, head turn, desk absence, and visible bystanders within your webcam's field of view under adequate lighting.
-- **What it cannot block:** External phone/hardware cameras, people completely outside camera FoV, or Windows Secure Desktop prompts (`Ctrl+Alt+Del`, UAC, Lock Screen).
-
-Inspect full guarantees in [`docs/governance/PRIVACY.md`](docs/governance/PRIVACY.md) and platform boundaries in [`docs/governance/LIMITATIONS.md`](docs/governance/LIMITATIONS.md).
+> **Windows SmartScreen (`Unsigned Today`):** Early `v1.0.0` releases are **unsigned** because initial open-source signing via the **[SignPath Foundation](https://signpath.org/)** awaits broader public project adoption. After checking the SHA-256 hash above, choose **More info &rarr; Run anyway** if SmartScreen prompts. See [`CODE_SIGNING_POLICY.md`](docs/governance/CODE_SIGNING_POLICY.md) for full details.
 
 ---
 
@@ -118,102 +125,160 @@ Inspect full guarantees in [`docs/governance/PRIVACY.md`](docs/governance/PRIVAC
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/assets/home-dark.png" alt="GAZE Control Center in Dark theme" width="410" />
+      <img src="docs/assets/home-dark.png" alt="GAZE Control Center in Dark theme" width="400" />
       <br />
-      <sub><strong>Control Center (Dark Mode)</strong> &mdash; Live camera status, active privacy rules, and quick preset controls</sub>
+      <sub><strong>Control Center (Dark Theme)</strong> &mdash; Protection state, camera availability, and quick presets without an exposed camera preview</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/assets/home-light.png" alt="GAZE Control Center in Light theme" width="410" />
+      <img src="docs/assets/home-light.png" alt="GAZE Control Center in Light theme" width="400" />
       <br />
-      <sub><strong>Control Center (Light Mode)</strong> &mdash; Adaptive Windows 11 Mica backdrop and system accent styling</sub>
+      <sub><strong>Control Center (Light Theme)</strong> &mdash; Matches native Windows 11 Light/Dark Mica preferences</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/assets/settings-overlay-dark.png" alt="Overlay settings in Dark theme" width="410" />
+      <img src="docs/assets/settings-overlay-dark.png" alt="Overlay settings and live preview in Dark theme" width="400" />
       <br />
-      <sub><strong>Overlay &amp; Multi-Monitor Tuning</strong> &mdash; Blur strength, tint opacity, animation speed, and hotkey configuration</sub>
+      <sub><strong>Overlay &amp; Multi-Monitor Tuning</strong> &mdash; Custom blur strength, dark tint opacity, presets, and hotkeys</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/assets/onboarding-calibrate-dark.png" alt="Guided 6-pose calibration wizard" width="377" />
+      <img src="docs/assets/onboarding-calibrate-dark.png" alt="Guided 6-pose calibration wizard" width="368" />
       <br />
-      <sub><strong>Guided 6-Pose Calibration</strong> &mdash; Maps neutral posture, display boundaries, and keyboard glances</sub>
+      <sub><strong>Guided 6-Pose Calibration</strong> &mdash; Learns monitor edges and keyboard glances to minimize false blurs</sub>
     </td>
   </tr>
 </table>
 </div>
 
 <details>
-<summary><strong>Preview: Interactive Safety Test onboarding step</strong></summary>
+<summary><strong>Preview: Interactive 10-second onboarding safety test</strong></summary>
 
 <p align="center">
-  <img src="docs/assets/onboarding-safety-dark.png" alt="Interactive safety test onboarding step" width="440" />
+  <img src="docs/assets/onboarding-safety-dark.png" alt="Interactive safety test onboarding step" width="430" />
   <br />
-  <sub>Live look-away test with visible emergency reveal shortcut and automatic 10-second safety clear.</sub>
+  <sub>Guided first-run safety check showing the emergency reveal shortcut before enabling continuous tray protection.</sub>
 </p>
 
 </details>
 
 ---
 
-## How It Works
-
-GAZE separates policy, window composition, and computer vision across two OS-isolated processes so no UI path ever holds raw camera buffers:
-
-```text
-+-----------------------------------------------------------------------------+
-|  GAZE.exe  (User Session UI, Policy & GPU Overlay)                          |
-|                                                                             |
-|  System Tray & WPF Mica UI  --->  Privacy Engine & Calibration State        |
-|                                          |                                  |
-|                    Layer-0 GDI Cover  <--+-->  Direct3D 11 / Direct2D       |
-|                        (< 2 ms)                DirectComposition Frost      |
-+-----------------------------------------------------------------------------+
-                                  ^
-        User-SID ACL Named Pipe   |  Metadata & Metrics Only (Zero Video)
-        + Kernel Job Object       v
-+-----------------------------------------------------------------------------+
-|  GAZE.Vision.exe  (Hidden Supervised Worker Process)                        |
-|                                                                             |
-|  MediaFoundation RAM Capture -> Motion Gate (64x36) -> YuNet Face Detect    |
-|     -> MediaPipe 478 Landmarks -> Kabsch SVD 3D Pose -> Zeroed Buffers      |
-+-----------------------------------------------------------------------------+
-```
-
-- **Dual-Layer Zero-Leak Overlay:** When triggered, a Win32 GDI topmost safety cover engages immediately (`< 2 ms`) while the Direct3D 11 / Direct2D `GaussianBlur` + `DirectComposition` pipeline renders a vignette and anti-banding frosted backdrop across every monitor (`Windows.Graphics.Capture` &rarr; DXGI Desktop Duplication &rarr; DWM Thumbnail &rarr; Dark Glass fallback), shielded from screen shares with `WDA_EXCLUDEFROMCAPTURE`.
-- **Supervised Vision Isolation:** `GAZE.Vision.exe` runs inside a Windows Kernel Job Object (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`), communicates exclusively over a user-SID restricted named pipe, skips static frames via a `64x36` motion gate, and clears pooled frame memory when stopped.
-
----
-
-## Benchmarks
-
-All numbers below are directly measured on the release build (`GAZE.slnx`) and recorded in the repository evaluation reports:
-
-| Metric | Measured Result | Verification Source |
-|---|---|---|
-| **Layer-0 Safety Cover Latency** | **`< 2 ms`** to full opaque cover | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
-| **Blurred Text Recovery (OCR)** | **`0.0%`** readable across `100%–200%` DPI | [`DECISIONS.md`](docs/architecture/DECISIONS.md) |
-| **Vision Pipeline Cycle (`Stable`)** | **`9.05 ms`** mean (`0.05 ms` motion gate, `0.01 ms` SVD pose) | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
-| **3D Head Pose Accuracy** | **`0.0000°`** exact / **`0.3683°`** perturbed MAE (`125` orientations) | [`CV_EVALUATION.md`](docs/architecture/CV_EVALUATION.md) |
-| **Hot-Path GC Pressure** | **`0 Gen0 / 0 Gen1 / 0 Gen2`** over `1,000` frames | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
-| **Steady-State Resource Usage** | **`1.8% – 2.9%` CPU**, **`0.0%` idle GPU** (`35.60 MB` + `70.17 MB` WS) | [`PERFORMANCE_REPORT.md`](docs/architecture/PERFORMANCE_REPORT.md) |
-| **Automated Test Suite** | **`94 / 94`** passing across `6` test assemblies | `tests/*.Tests` |
-
----
-
 ## Architecture
 
-| Module | Responsibility |
-|---|---|
-| `src/Gaze.App` | Single-instance WPF Windows 11 Mica UI, onboarding wizard, settings, and tray host |
-| `src/Gaze.Agent` | Protection state machine, signal evaluators, preset timing, and worker supervision |
-| `src/Gaze.Core` | Calibration math, settings persistence, atomic JSON stores, and domain models |
-| `src/Gaze.Overlay` | Direct3D 11 / Direct2D `GaussianBlur`, `DirectComposition` animations, and capture ladder |
-| `src/Gaze.Platform` | Win32 Interop, Job Objects, Power/Lock hooks, and global hotkeys |
-| `src/Gaze.VisionHost` | Standalone hidden child process hosting camera capture and ONNX inference |
-| `src/Gaze.Vision` | MediaFoundation capture, unsafe NV12 conversion, YuNet + MediaPipe ONNX, Kabsch SVD |
-| `src/Gaze.Vision.Abstractions` | Shared vision frame contracts and pose math interfaces |
-| `src/Gaze.Ipc` | User-SID ACL named-pipe server/client protocol and message framing |
+GAZE isolates UI, privacy state policy, Direct3D rendering, and on-device computer vision into clear boundaries across two OS processes. Click any node in the diagram below to jump directly to its source file on GitHub:
+
+```mermaid
+flowchart TD
+
+subgraph group_app["Desktop app"]
+  node_app["WPF shell<br/>[MainWindow.xaml.cs]"]
+  node_controller["App controller<br/>[AppController.cs]"]
+  node_settings["Settings UI"]
+  node_onboarding["Onboarding calibration"]
+end
+
+subgraph group_engine["Protection engine"]
+  node_store[("Settings and calibration store<br/>[SettingsStore.cs]")]
+  node_config["Settings and profiles<br/>[GazeSettings.cs]"]
+  node_agent["Engine host<br/>[EngineHost.cs]"]
+  node_supervisor["Vision supervisor"]
+  node_state["Privacy state machine"]
+  node_ipc["Named-pipe IPC<br/>[GazePipeServer.cs]"]
+  node_observations["Numeric observations<br/>[Observation.cs]"]
+end
+
+subgraph group_vision["On-device vision"]
+  node_worker["Vision worker"]
+  node_camera["Camera capture"]
+  node_pipeline["Vision pipeline<br/>[VisionPipeline.cs]"]
+  node_yunet["Face detection"]
+  node_landmarker["Face landmarks"]
+  node_pose["Head-pose estimation"]
+end
+
+subgraph group_privacy["Privacy presentation"]
+  node_overlay["Dual-layer overlay<br/>[OverlayManager.cs]"]
+  node_blur["GPU blur pipeline<br/>[BlurPipeline.cs]"]
+end
+
+subgraph group_platform["Windows platform"]
+  node_tray["Tray and agent shell<br/>[TrayIconService.cs]"]
+  node_job["Worker process isolation"]
+end
+
+node_user(("User"))
+
+node_user -->|"uses"| node_app
+node_app -->|"delegates to"| node_controller
+node_controller -->|"loads settings"| node_store
+node_settings -.->|"updates settings"| node_controller
+node_onboarding -.->|"requests calibration"| node_controller
+node_store -->|"persists"| node_config
+node_controller -->|"sends commands"| node_ipc
+node_agent -->|"evaluates events"| node_state
+node_agent -->|"applies effects"| node_overlay
+node_agent -->|"manages worker"| node_supervisor
+node_agent -->|"hosts pipe"| node_ipc
+node_supervisor -->|"isolates process"| node_job
+node_worker -->|"sends observations"| node_ipc
+node_worker -->|"processes frames"| node_pipeline
+node_worker -.->|"controls capture"| node_camera
+node_pipeline -->|"detects faces"| node_yunet
+node_pipeline -->|"estimates landmarks"| node_landmarker
+node_pipeline -->|"estimates pose"| node_pose
+node_pipeline -->|"produces"| node_observations
+node_overlay -->|"renders frost"| node_blur
+node_tray -.->|"controls protection"| node_agent
+
+click node_app "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.App/MainWindow.xaml.cs"
+click node_controller "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.App/Services/AppController.cs"
+click node_settings "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.App/Views/Pages/SettingsPage.xaml.cs"
+click node_onboarding "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.App/Views/OnboardingWizardWindow.xaml.cs"
+click node_store "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Core/Config/SettingsStore.cs"
+click node_config "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Core/Config/GazeSettings.cs"
+click node_agent "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Agent/EngineHost.cs"
+click node_supervisor "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Agent/VisionSupervisor.cs"
+click node_state "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Core/Privacy/PrivacyStateMachine.cs"
+click node_ipc "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Ipc/Transport/GazePipeServer.cs"
+click node_worker "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.VisionHost/VisionWorkerHost.cs"
+click node_camera "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Vision/Camera/MediaFrameCameraSource.cs"
+click node_pipeline "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Vision/Pipeline/VisionPipeline.cs"
+click node_yunet "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Vision/Inference/YuNetFaceDetector.cs"
+click node_landmarker "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Vision/Inference/MediaPipeFaceLandmarker.cs"
+click node_pose "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Vision/Geometry/SvdHeadPoseEstimator.cs"
+click node_observations "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Core/Observations/Observation.cs"
+click node_overlay "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Overlay/OverlayManager.cs"
+click node_blur "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Overlay/BlurPipeline.cs"
+click node_tray "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Platform/Shell/TrayIconService.cs"
+click node_job "https://github.com/Anirban4ru/Gaze/blob/main/src/Gaze.Platform/Processes/JobObjectSupervisor.cs"
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_app,node_controller,node_settings,node_onboarding,node_user toneBlue
+class node_store,node_config,node_agent,node_supervisor,node_state,node_ipc,node_observations toneAmber
+class node_worker,node_camera,node_pipeline,node_yunet,node_landmarker,node_pose toneMint
+class node_overlay,node_blur toneRose
+class node_tray,node_job toneIndigo
+```
+
+### Module Breakdown
+
+| Project | Responsibility | Key Entry Point |
+|---|---|---|
+| `Gaze.App` | Single-instance Windows 11 WPF Mica shell, onboarding wizard & settings | [`MainWindow.xaml.cs`](src/Gaze.App/MainWindow.xaml.cs) |
+| `Gaze.Agent` | Protection orchestration, signal evaluators, preset timing & worker supervision | [`EngineHost.cs`](src/Gaze.Agent/EngineHost.cs) |
+| `Gaze.Core` | Calibration geometry, settings schemas, atomic JSON persistence & privacy FSM | [`PrivacyStateMachine.cs`](src/Gaze.Core/Privacy/PrivacyStateMachine.cs) |
+| `Gaze.Overlay` | Direct3D 11 / Direct2D `GaussianBlur`, `DirectComposition` animations & capture ladder | [`OverlayManager.cs`](src/Gaze.Overlay/OverlayManager.cs) |
+| `Gaze.Platform` | Win32 interop, Job Object sandboxing, tray shell, power/lock hooks & hotkeys | [`JobObjectSupervisor.cs`](src/Gaze.Platform/Processes/JobObjectSupervisor.cs) |
+| `Gaze.VisionHost` | Standalone hidden child process hosting camera lifecycle and inference | [`VisionWorkerHost.cs`](src/Gaze.VisionHost/VisionWorkerHost.cs) |
+| `Gaze.Vision` | MediaFoundation RAM capture, unsafe NV12 conversion, YuNet + MediaPipe ONNX & SVD | [`VisionPipeline.cs`](src/Gaze.Vision/Pipeline/VisionPipeline.cs) |
+| `Gaze.Vision.Abstractions` | Shared vision observation contracts and head-pose interfaces | [`src/Gaze.Vision.Abstractions`](src/Gaze.Vision.Abstractions) |
+| `Gaze.Ipc` | User-SID ACL named-pipe server/client transport and framed control protocol | [`GazePipeServer.cs`](src/Gaze.Ipc/Transport/GazePipeServer.cs) |
 
 <details>
 <summary><strong>Repository structure</strong></summary>
@@ -221,19 +286,19 @@ All numbers below are directly measured on the release build (`GAZE.slnx`) and r
 ```text
 .
 ├── .github/
-│   ├── ISSUE_TEMPLATE/        # Bug report & feature request forms
-│   └── workflows/             # CI and release build workflows
+│   ├── ISSUE_TEMPLATE/        # Bug report & feature request templates
+│   └── workflows/             # SHA-pinned CI checks & automated Inno Setup release pipeline
 ├── docs/
 │   ├── architecture/          # System design, benchmarks, CV eval, ADRs & dependencies
-│   ├── assets/                # UI screenshots & social preview image
-│   ├── governance/            # Privacy, signing policy, limitations & triage guide
+│   ├── assets/                # Windows 11 screenshots & social preview banner
+│   ├── governance/            # Privacy guarantee, code signing policy, limitations & triage guide
 │   ├── releases/              # Version release notes
-│   └── USER_GUIDE.md          # Setup, calibration, hotkeys & troubleshooting
+│   └── USER_GUIDE.md          # Installation, 6-pose calibration, hotkeys & troubleshooting
 ├── models/                    # ONNX model manifest & SHA-256 verification metadata
 ├── src/                       # 9 modular C# 13 / .NET 10 projects (GAZE.slnx)
-├── tests/                     # 6 test suites + Gaze.Testing harness (94 tests total)
-├── tools/                     # Build, test, packaging & static quality/privacy gates
-├── website/                   # Static Astro product showcase website
+├── tests/                     # 6 test suites + Gaze.Testing harness (94 automated tests)
+├── tools/                     # Build, test, packaging & static quality/privacy scripts
+├── website/                   # Next.js 16 + Tailwind CSS + Framer Motion product website (Vercel)
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                    # MIT License
@@ -246,24 +311,31 @@ All numbers below are directly measured on the release build (`GAZE.slnx`) and r
 
 ---
 
+## Privacy & Limitations
+
+GAZE is designed so even a compromised UI layer cannot silently exfiltrate video frames or keep the camera running without visible hardware feedback:
+
+- **What it covers:** Look-away turns, stepping away from your desk, and bystanders entering your webcam's field of view under normal indoor lighting. Turning protection off or locking Windows stops `GAZE.Vision.exe` cleanly so the camera LED turns off.
+- **Honest OS & optical limits:** Software overlays cannot block external phone cameras or Windows Secure Desktop prompts (`Ctrl+Alt+Del`, UAC elevation, Lock Screen), and heavy backlighting or extreme side angles reduce detection confidence cleanly toward conservative fail-safe behavior.
+- **Screen sharing safe:** `WDA_EXCLUDEFROMCAPTURE` excludes the blur shield from Zoom, Microsoft Teams, and Google Meet screen shares.
+
+Inspect audited source checks in [`PRIVACY.md`](docs/governance/PRIVACY.md) and platform limits in [`LIMITATIONS.md`](docs/governance/LIMITATIONS.md).
+
+---
+
 ## Documentation
 
-| Document | Description |
+| Document | Scope |
 |---|---|
-| [User Guide](docs/USER_GUIDE.md) | Installation, 6-pose posture calibration, tray menu, hotkeys, and troubleshooting |
-| [System Architecture](docs/architecture/ARCHITECTURE.md) | Process isolation, state machine transitions, capture ladder, and IPC protocol |
-| [Privacy Guarantee](docs/governance/PRIVACY.md) | RAM-only guarantees, zero-network static verification, ACLs, and data deletion |
-| [Code Signing Policy](docs/governance/CODE_SIGNING_POLICY.md) | Build provenance, maintainer roles, and code-signing status |
-| [Performance Report](docs/architecture/PERFORMANCE_REPORT.md) | Memory footprint, frame-time distributions, GC telemetry, and CPU/GPU measurements |
-| [CV Evaluation](docs/architecture/CV_EVALUATION.md) | Synthetic 3D head-pose accuracy (`SVD MAE`) and landmark sensitivity analysis |
-| [Architectural Decisions](docs/architecture/DECISIONS.md) | Engineering decision log (`ADR-001` through `ADR-026`) and OCR blur validation |
-| [Known Limitations](docs/governance/LIMITATIONS.md) | Optical/lighting boundaries, Windows platform constraints, and fail-safe design |
-| [Feedback Guide](docs/governance/FEEDBACK_GUIDE.md) | Issue diagnostics, safe log redaction, and Discussions categories |
-| [Dependencies & Notices](docs/architecture/DEPENDENCIES.md) | Core package inventory and [third-party attributions](THIRD_PARTY_NOTICES.md) |
-| [Roadmap](ROADMAP.md) | Current Windows maintenance scope, planned exploration, and non-goals |
-| [Contributing](CONTRIBUTING.md) | Development setup, build/test workflow, privacy rules, and PR expectations |
-| [Security Policy](SECURITY.md) | Responsible vulnerability reporting guidance |
-| [Changelog](CHANGELOG.md) | Version history and release highlights |
+| [**User Guide**](docs/USER_GUIDE.md) | Everyday setup, 6-pose posture calibration, system tray controls, hotkeys & FAQ |
+| [**System Architecture**](docs/architecture/ARCHITECTURE.md) | Process isolation, privacy state machine, display capture ladder & IPC protocol |
+| [**Privacy Guarantee**](docs/governance/PRIVACY.md) | RAM-only frame guarantees, static zero-network CI checks, pipe ACLs & uninstall |
+| [**Performance Report**](docs/architecture/PERFORMANCE_REPORT.md) | Frame-time latency breakdown, memory working sets & zero-GC telemetry |
+| [**CV Evaluation**](docs/architecture/CV_EVALUATION.md) | Synthetic 3D SVD head-pose error across 125 orientations & landmark sensitivity |
+| [**Architectural Decisions**](docs/architecture/DECISIONS.md) | Decision log (`ADR-001` through `ADR-026`) and OCR blur recovery testing |
+| [**Dependencies & Notices**](docs/architecture/DEPENDENCIES.md) | Library selection rationale and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+| [**Code Signing & Security**](docs/governance/CODE_SIGNING_POLICY.md) | Signing status, artifact integrity & [`SECURITY.md`](SECURITY.md) reporting policy |
+| [**Roadmap & Contributing**](ROADMAP.md) | Maintenance boundaries in [`ROADMAP.md`](ROADMAP.md) and guidelines in [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ---
 
