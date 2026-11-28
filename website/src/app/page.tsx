@@ -1,5 +1,4 @@
 import { ArrowDown, ArrowRight, ShieldCheck } from 'lucide-react';
-import { HeroPlayground } from '@/components/HeroPlayground';
 import { LaunchFilm } from '@/components/LaunchFilm';
 import { StepsShowcase } from '@/components/StepsShowcase';
 import { AppShowcase } from '@/components/AppShowcase';
@@ -60,20 +59,12 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-7">
-            <HeroPlayground />
+            <LaunchFilm />
           </div>
         </div>
       </section>
 
-      {/* Viewport 2: 60s Silent Launch Film Showcase */}
-      <section
-        id="film"
-        className="scroll-mt-20 border-t border-[#35373B] bg-[#101113] py-20 lg:py-24"
-      >
-        <LaunchFilm />
-      </section>
-
-      {/* Viewport 3: How It Works */}
+      {/* Viewport 2: How It Works */}
       <section
         id="how-it-works"
         className="scroll-mt-20 border-t border-[#35373B] bg-[#1B1C1F] py-20 lg:py-24"

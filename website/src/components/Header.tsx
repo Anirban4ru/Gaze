@@ -7,7 +7,6 @@ import { Download, Menu, X } from 'lucide-react';
 import { REPO_URL } from '@/lib/constants';
 
 const navLinks = [
-  { href: '/#film', label: 'Film' },
   { href: '/#how-it-works', label: 'How it works' },
   { href: '/#showcase', label: 'Showcase' },
   { href: '/#privacy', label: 'Privacy' },
